@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلش کارت آموزشی - دین و زندگی یازدهم انسانی درس چهارم</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:Tahoma, 'Vazirmatn', sans-serif; }
+  body {
+    background: linear-gradient(135deg,#f0f4f8 0%,#e8edf5 50%,#f5f0e8 100%);
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    padding:20px 15px 40px; color:#1a2a4a;
+  }
+
+  /* ===== شناسنامه اثر ===== */
+  .header-id { text-align:center; margin-bottom:25px; width:100%; max-width:800px; }
+  .header-id .line1 { font-size:1.6rem; font-weight:bold; color:#1a2a4a; letter-spacing:1px; }
+  .header-id .line2 { font-size:1.2rem; font-weight:bold; color:#2e7d32; margin-top:4px; }
+  .header-id .line3 { font-size:2rem; font-weight:900; color:#111; margin:8px 0 12px; text-shadow:1px 1px 2px rgba(0,0,0,.1); }
+  .creator-badge {
+    display:inline-block;
+    background: linear-gradient(145deg,#fff8e1,#ffe082,#ffd54f);
+    color:#4a148c;
+    padding:10px 30px; border-radius:50px;
+    box-shadow: 0 6px 0 #c8a415, 0 10px 20px rgba(200,164,21,.35), inset 0 -3px 0 rgba(0,0,0,.08);
+    font-size:1rem; line-height:1.7; margin-bottom:8px;
+    transform: perspective(600px) rotateX(3deg);
+    border: 1px solid #ffb300;
+    font-weight: bold;
+  }
+  .creator-badge span { display:block; }
+  .header-id .source-line { font-size:.95rem; color:#6a1b9a; font-weight:bold; margin-top:6px; }
+
+  /* ===== منوی دکمه‌ها ===== */
+  .menu-container { display:flex; flex-direction:column; gap:14px; width:100%; max-width:700px; margin-bottom:20px; }
+  .menu-btn {
+    display:flex; align-items:center; justify-content:flex-start; gap:14px;
+    padding:16px 22px; border:none; border-radius:16px;
+    font-size:1.15rem; font-weight:bold; color:#fff; cursor:pointer;
+    box-shadow:0 6px 0 rgba(0,0,0,.15),0 8px 20px rgba(0,0,0,.1);
+    transition:transform .15s,box-shadow .15s; text-align:right;
+    position:relative; overflow:hidden;
+  }
+  .menu-btn::after {
+    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+    transition:left .5s;
+  }
+  .menu-btn:hover::after { left:100%; }
+  .menu-btn:active { transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.15),0 4px 10px rgba(0,0,0,.1); }
+  .menu-btn .icon { font-size:1.6rem; flex-shrink:0; }
+
+  .btn-a { background:linear-gradient(145deg,#1a237e,#283593); border-right:6px solid #ffd54f; }
+  .btn-b { background:linear-gradient(145deg,#00695c,#00897b); border-right:6px solid #ffd54f; }
+  .btn-p { background:linear-gradient(145deg,#4a148c,#6a1b9a); border-right:6px solid #ffd54f; }
+  .btn-j { background:linear-gradient(145deg,#bf360c,#e65100); border-right:6px solid #ffd54f; }
+  .btn-h { background:linear-gradient(145deg,#0d47a1,#1565c0); border-right:6px solid #ffd54f; }
+  .btn-z { background:linear-gradient(145deg,#2e7d32,#43a047); border-right:6px solid #ffd54f; }
+  .btn-hh { background:linear-gradient(145deg,#ad1457,#c2185b); border-right:6px solid #ffd54f; }
+  .btn-review {
+    background:linear-gradient(145deg,#ffd54f,#ffb300); color:#1a2a4a !important;
+    border-right:6px solid #1a237e; font-size:1.2rem; justify-content:center; margin-top:10px;
+  }
+  .btn-review .icon { font-size:1.5rem; }
+
+  /* ===== صفحات ===== */
+  .flashcard-screen,.match-screen,.review-screen {
+    display:none; width:100%; max-width:760px; animation:fadeIn .3s;
+  }
+  .flashcard-screen.active,.match-screen.active,.review-screen.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+
+  .card-top-bar {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:14px; flex-wrap:wrap; gap:8px;
+  }
+  .back-to-menu {
+    background:linear-gradient(145deg,#00695c,#00897b); color:#fff; border:none;
+    border-radius:12px; padding:10px 22px; font-size:1rem; font-weight:bold;
+    cursor:pointer; box-shadow:0 4px 0 #004d40; transition:transform .1s;
+  }
+  .back-to-menu:active { transform:translateY(3px); box-shadow:0 1px 0 #004d40; }
+  .counter {
+    background:#1a237e; color:#ffd54f; padding:8px 18px; border-radius:20px;
+    font-weight:bold; font-size:.95rem; box-shadow:0 3px 0 #0d1555;
+  }
+
+  /* ===== کارت سه‌بعدی با ارتفاع پویا ===== */
+  .card-3d-wrapper {
+    perspective:1200px; width:100%; margin-bottom:18px;
+    position:relative; min-height:220px;
+  }
+  .card-inner {
+    display:grid; width:100%;
+    transition:transform .7s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .card-inner.flipped { transform:rotateY(180deg); }
+  .card-face {
+    grid-area:1 / 1; width:100%; min-height:220px;
+    backface-visibility:hidden; border-radius:22px; padding:20px;
+    display:flex; flex-direction:column; justify-content:center; text-align:center;
+    box-shadow:0 14px 35px rgba(0,0,0,.15),inset 0 0 60px rgba(255,255,255,.3);
+    border:3px solid #ffd54f; overflow:hidden;
+  }
+  .card-front { background:linear-gradient(145deg,#ffffff,#f0f4ff); color:#1a237e; }
+  .card-back { background:linear-gradient(145deg,#e8f5e9,#e0f2f1); color:#1b5e20; transform:rotateY(180deg); border-color:#1a237e; }
+
+  .scroll-area {
+    width:100%; overflow-y:auto; max-height:260px;
+    padding:4px 6px; margin-bottom:10px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .scroll-area::-webkit-scrollbar { width:7px; }
+  .scroll-area::-webkit-scrollbar-thumb { background:#90a4ae; border-radius:4px; }
+  .scroll-area::-webkit-scrollbar-track { background:#eceff1; border-radius:4px; }
+
+  .question-text { font-size:1.15rem; font-weight:bold; line-height:1.9; text-align:center; }
+  .answer-text { font-size:1.05rem; line-height:1.9; text-align:center; }
+
+  .tap-hint {
+    flex-shrink:0; align-self:center;
+    background:linear-gradient(145deg,#1a237e,#283593); color:#ffd54f; border:none;
+    border-radius:30px; padding:12px 26px; font-size:1rem; font-weight:bold; cursor:pointer;
+    box-shadow:0 5px 0 #0d1555,0 8px 18px rgba(26,35,126,.4);
+    transition:transform .1s; animation:pulseHint 2s infinite; margin-top:4px;
+  }
+  .tap-hint:active { transform:translateY(4px); box-shadow:0 1px 0 #0d1555; }
+  @keyframes pulseHint { 0%,100%{transform:scale(1);} 50%{transform:scale(1.04);} }
+
+  /* ===== ناوبری کارت ===== */
+  .card-nav { display:flex; gap:12px; margin-bottom:16px; position:relative; z-index:10; }
+  .nav-btn {
+    flex:1; padding:16px 18px; border:none; border-radius:14px;
+    font-size:1.05rem; font-weight:bold; cursor:pointer;
+    transition:transform .12s, box-shadow .12s, filter .2s;
+    color:#fff; position:relative; z-index:10; pointer-events:auto;
+    display:flex; align-items:center; justify-content:center;
+    letter-spacing:.5px;
+  }
+  .nav-btn.prev {
+    background:linear-gradient(145deg,#7b1fa2,#9c27b0);
+    box-shadow:0 6px 0 #4a148c, 0 8px 16px rgba(74,20,140,.35);
+    border:1px solid #ce93d8;
+  }
+  .nav-btn.next {
+    background:linear-gradient(145deg,#00897b,#26a69a);
+    box-shadow:0 6px 0 #004d40, 0 8px 16px rgba(0,77,64,.35);
+    border:1px solid #80cbc4;
+  }
+  .nav-btn:hover { filter:brightness(1.08); }
+  .nav-btn:active { transform:translateY(5px); box-shadow:0 1px 0 rgba(0,0,0,.3); }
+  .nav-btn:disabled { opacity:.45; cursor:not-allowed; transform:none; box-shadow:0 4px 0 rgba(0,0,0,.1); filter:grayscale(.4); }
+
+  /* ===== جورکردنی ===== */
+  .match-title {
+    text-align:center; font-size:1.3rem; font-weight:bold; color:#1a237e;
+    margin-bottom:18px; background:#ffd54f; padding:12px; border-radius:14px;
+    box-shadow:0 4px 0 #c8a415;
+  }
+  .match-container { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .match-col { flex:1; min-width:280px; display:flex; flex-direction:column; gap:10px; }
+  .match-col h3 {
+    text-align:center; color:#fff; background:linear-gradient(145deg,#1a237e,#283593);
+    padding:10px; border-radius:10px; font-size:1rem; margin-bottom:6px;
+  }
+  .match-item {
+    padding:14px 16px; border-radius:12px; background:#fff; border:2px solid #1a237e;
+    font-size:1rem; font-weight:bold; color:#1a237e; cursor:pointer;
+    transition:all .2s; box-shadow:0 3px 0 #c5cae9; text-align:center;
+  }
+  .match-item:hover { background:#e8eaf6; }
+  .match-item.selected { background:#ffd54f; border-color:#bf360c; color:#bf360c; transform:scale(1.02); }
+  .match-item.matched { background:#c8e6c9; border-color:#2e7d32; color:#1b5e20; cursor:default; opacity:.85; }
+  .match-item.wrong-flash { animation:wrongFlash .4s; }
+  @keyframes wrongFlash { 0%,100%{background:#fff;} 50%{background:#ef9a9a;border-color:#b71c1c;} }
+  .match-msg { text-align:center; margin-top:14px; font-size:1.1rem; font-weight:bold; color:#2e7d32; min-height:30px; }
+  .match-reset {
+    display:block; margin:16px auto 0; background:linear-gradient(145deg,#6a1b9a,#7b1fa2);
+    color:#fff; border:none; border-radius:14px; padding:12px 30px;
+    font-size:1rem; font-weight:bold; cursor:pointer; box-shadow:0 5px 0 #4a148c;
+  }
+  .match-reset:active { transform:translateY(4px); box-shadow:0 1px 0 #4a148c; }
+
+  /* ===== مرور ===== */
+  .review-title {
+    text-align:center; font-size:1.4rem; font-weight:bold; color:#1a237e;
+    margin-bottom:16px; background:linear-gradient(145deg,#ffd54f,#ffb300);
+    padding:12px; border-radius:14px; box-shadow:0 4px 0 #c8a415;
+  }
+  .review-item {
+    background:#fff; border-radius:14px; padding:16px 18px; margin-bottom:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08); border-right:5px solid #1a237e;
+  }
+  .review-item .rq { font-weight:bold; color:#1a237e; font-size:1.05rem; margin-bottom:6px; }
+  .review-item .ra { color:#1b5e20; font-size:1rem; line-height:1.7; }
+
+  @media (max-width:600px) {
+    .header-id .line1{font-size:1.2rem;} .header-id .line2{font-size:1rem;}
+    .header-id .line3{font-size:1.5rem;} .creator-badge{font-size:.85rem;padding:8px 18px;}
+    .header-id .source-line{font-size:.8rem;} .menu-btn{font-size:.95rem;padding:14px 16px;}
+    .question-text{font-size:1rem;} .answer-text{font-size:.95rem;}
+    .match-col{min-width:100%;} .nav-btn{font-size:.9rem;padding:12px 10px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== شناسنامه اثر ===== -->
+<div class="header-id">
+  <div class="line1">فلش کارت های آموزشی</div>
+  <div class="line2">دین و زندگی یازدهم انسانی درس چهارم</div>
+  <div class="line3">معجزه جاویدان</div>
+  <div class="creator-badge">
+    <span>پدیدآورنده : فاطمه میرزائی مقدم</span>
+    <span>استان لرستان - منطقه زاغه</span>
+  </div>
+  <div class="source-line">منبع: سوالات مفهومی دبیرخانه راهبری کشوری دین و زندگی - مستقر در استان کرمانشاه</div>
+</div>
+
+<!-- ===== منوی اصلی ===== -->
+<div class="menu-container" id="mainMenu">
+  <button class="menu-btn btn-a" onclick="startSection('A')">
+    <span class="icon">📖</span> الف) تدبر در آیات و احادیث
+  </button>
+  <button class="menu-btn btn-b" onclick="startSection('B')">
+    <span class="icon">✅</span> ب) درستی و نادرستی گزاره‌ها
+  </button>
+  <button class="menu-btn btn-p" onclick="startSection('P')">
+    <span class="icon">🔤</span> ج) گزینه صحیح
+  </button>
+  <button class="menu-btn btn-j" onclick="startMatch()">
+    <span class="icon">🔗</span> د) کشف رابطه (جورکردنی)
+  </button>
+  <button class="menu-btn btn-h" onclick="startSection('H')">
+    <span class="icon">📝</span> ه) تعریف اصطلاحات
+  </button>
+  <button class="menu-btn btn-z" onclick="startSection('Z')">
+    <span class="icon">💬</span> و) پاسخ کوتاه
+  </button>
+  <button class="menu-btn btn-hh" onclick="startSection('HH')">
+    <span class="icon">📚</span> ح) پاسخ تشریحی
+  </button>
+  <button class="menu-btn btn-review" onclick="startReview()">
+    <span class="icon">🔄</span> مرور تمام سوالات
+  </button>
+</div>
+
+<!-- ===== صفحه فلش کارت ===== -->
+<div class="flashcard-screen" id="flashcardScreen">
+  <div class="card-top-bar">
+    <button class="back-to-menu" onclick="backToMenu()">⟵ بازگشت به منو</button>
+    <div class="counter" id="cardCounter">1 / 1</div>
+  </div>
+  <div class="card-3d-wrapper">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="scroll-area"><div class="question-text" id="questionText"></div></div>
+        <button class="tap-hint" onclick="flipCard()">👆 برای دیدن پاسخ ضربه بزنید</button>
+      </div>
+      <div class="card-face card-back">
+        <div class="scroll-area"><div class="answer-text" id="answerText"></div></div>
+        <button class="tap-hint" onclick="flipCard()" style="background:linear-gradient(145deg,#2e7d32,#43a047);box-shadow:0 5px 0 #1b5e20;">👆 برای دیدن سوال ضربه بزنید</button>
+      </div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="nav-btn prev" id="prevBtn" onclick="prevCard()">سوال قبلی</button>
+    <button class="nav-btn next" id="nextBtn" onclick="nextCard()">سوال بعدی</button>
+  </div>
+</div>
+
+<!-- ===== صفحه جورکردنی ===== -->
+<div class="match-screen" id="matchScreen">
+  <div class="card-top-bar">
+    <button class="back-to-menu" onclick="backToMenu()">⟵ بازگشت به منو</button>
+  </div>
+  <div class="match-title">🧩 کشف رابطه - موارد ستون الف را با ستون ب جور کنید</div>
+  <div class="match-container">
+    <div class="match-col">
+      <h3>ستون الف</h3>
+      <div class="match-item" data-col="a" data-id="1" onclick="selectMatch(this)">سخن گفتن از علم‌دوستی در جامعه خرافی حجاز</div>
+      <div class="match-item" data-col="a" data-id="2" onclick="selectMatch(this)">تشبیه حرکت زمین به ذلول</div>
+      <div class="match-item" data-col="a" data-id="3" onclick="selectMatch(this)">عدم تعارض و ناسازگاری میان آیات</div>
+      <div class="match-item" data-col="a" data-id="4" onclick="selectMatch(this)">فروگذار نکردن مسائل مهم هدایت انسان</div>
+    </div>
+    <div class="match-col">
+      <h3>ستون ب</h3>
+      <div class="match-item" data-col="b" data-id="3" onclick="selectMatch(this)">انسجام درونی در عین نزول تدریجی</div>
+      <div class="match-item" data-col="b" data-id="1" onclick="selectMatch(this)">تأثیرناپذیری از عقاید دوران جاهلیت</div>
+      <div class="match-item" data-col="b" data-id="4" onclick="selectMatch(this)">جامعیت و همه‌جانبه بودن</div>
+      <div class="match-item" data-col="b" data-id="2" onclick="selectMatch(this)">ذکر نکات علمی بی‌سابقه</div>
+    </div>
+  </div>
+  <div class="match-msg" id="matchMsg"></div>
+  <button class="match-reset" onclick="resetMatch()">🔄 شروع مجدد</button>
+</div>
+
+<!-- ===== صفحه مرور ===== -->
+<div class="review-screen" id="reviewScreen">
+  <div class="card-top-bar">
+    <button class="back-to-menu" onclick="backToMenu()">⟵ بازگشت به منو</button>
+  </div>
+  <div class="review-title">🔄 مرور تمام سوالات و پاسخ‌ها</div>
+  <div id="reviewList"></div>
+</div>
+
+<script>
+  // ===== صدا =====
+  var audioCtx = null;
+  function initAudio() {
+    if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return; }
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { audioCtx = null; }
+  }
+  function playTone(freq, type, dur, vol) {
+    initAudio();
+    if (!audioCtx) return;
+    try {
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(vol || 0.1, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch(e) {}
+  }
+  function playClick(){ playTone(600,'sine',0.1,0.1); }
+  function playFlip(){ playTone(500,'triangle',0.12,0.1); }
+  function playSuccess(){ playTone(523,'sine',0.15,0.08); setTimeout(function(){playTone(659,'sine',0.15,0.08);},120); setTimeout(function(){playTone(784,'sine',0.2,0.08);},240); }
+  function playWrong(){ playTone(180,'sawtooth',0.25,0.1); }
+
+  // ===== داده‌ها =====
+  var questionsData = {
+    A: [
+      { q: "با تدبر در آیه شریفه «إِنِّي قَدْ جِئْتُكُمْ بِآيَةٍ مِنْ رَبِّكُمْ... وَأُبْرِئُ الْأَكْمَهَ وَالْأَبْرَصَ وَأُحْيِي الْمَوْتَىٰ بِإِذْنِ اللَّهِ» پاسخ دهید. الف) از زبان کدام پیامبر الهی است؟ ب) بیانگر چه معجزاتی با اذن الهی از سوی ایشان است؟",
+        a: "الف) حضرت عیسی (ع) ب) ساخت پرنده از تکه گل و جان دادن به آن - شفای کور مادرزاد - شفای برص گرفته - زنده کردن مردگان" },
+      { q: "با تدبر در آیه شریفه «قُلْ لَئِنِ اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ عَلَىٰ أَنْ يَأْتُوا بِمِثْلِ هَٰذَا الْقُرْآنِ لَا يَأْتُونَ بِمِثْلِهِ...» پاسخ دهید. الف) این دعوت به اجتماع، برای چه مقصودی است؟ ب) و در نهایت، ثمره و نتیجه این اجتماع، چگونه بیان شده است؟",
+        a: "الف) مبارزه و تحدّی در آوردن کتابی مانند قرآن ب) خداوند تأکید می‌کند که هیچگاه، هیچ‌کس نمی‌تواند در این مبارزه پیروز شود و همانند قرآن بیاورد." },
+      { q: "امام محمد باقر (ع) می‌فرماید: «خداوند آنچه را که امت تا روز قیامت به آن احتیاج دارد، در کتاب (قرآن) آورده است.» الف) این روایت ناظر به کدام جنبه اعجاز محتوایی قرآن کریم است؟ ب) مقصود از «آنچه مورد نیاز و احتیاج است» چیست؟",
+        a: "الف) جامعیت و همه‌جانبه بودن قرآن ب) منظور، نیازهای مربوط به برنامه زندگی و هدایت انسان‌ها است؛ یعنی همان نیازهایی که پیامبران به خاطر آنها فرستاده شده‌اند." },
+      { q: "با توجه به آیه شریفه «وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ» به سوالات پاسخ دهید. الف) به کدام جنبه اعجاز محتوایی قرآن کریم اشاره دارد؟ ب) با کدام کشف نجومی قرن بیستم مرتبط است؟ آن نظریه را نام ببرید و توضیح دهید.",
+        a: "الف) ذکر نکات علمی بی‌سابقه در قرآن ب) نظریه انبساط جهان - طبق این نظریه، کهکشان‌ها با سرعت فوق‌العاده‌ای در حال حرکت و فاصله گرفتن از یکدیگرند که در نتیجه آن، جهان هستی مدام در حال گسترش و انبساط است." }
+    ],
+    B: [
+      { q: "پیامبری حضرت موسی(ع) در دورانی بود که برخی شاخه‌های علم مانند پزشکی پیشرفت زیادی کرده بود.", a: "غلط" },
+      { q: "اعجاز محتوایی قرآن باعث شده بود که حتی مخالفان، از پشت دیوار خانه پیامبر(ص) به قرآن خواندن ایشان گوش فرا دهند.", a: "غلط" },
+      { q: "اعجاز محتوایی قرآن، برای کسانی که زبان قرآن را نمی‌دانند نیز قابل فهم و ادراک است.", a: "صحیح" },
+      { q: "تشبیه زمین به ذلول در آیات قرآن کریم، به حرکت هموار و آرام زمین اشاره دارد.", a: "صحیح" }
+    ],
+    P: [
+      { q: "تعبیر «دانشمندان اسلامی» و «قرآن کریم» از کارهای خارق‌العاده پیامبران به ترتیب چیست و کدام تعبیر نشانه عجز و ناتوانی سایر افراد است؟ الف) آیت - معجزه - دومی ب) آیت - معجزه - اولی ج) معجزه - آیت - دومی د) معجزه - آیت - اولی",
+        a: "د) معجزه - آیت - اولی (صحیح)" },
+      { q: "اعجاز لفظی و اعجاز محتوایی به ترتیب در کدام عبارت مشهود است؟ الف) قرآن با این اعجاز، دل‌های آماده را به سوی حق جذب می‌کند. خداوند عمل هیچ مرد و زنی را ضایع نمی‌کند. ب) قرآن کریم برای زنان حقوق اجتماعی قائل شد. خداوند عمل هیچ مرد و زنی را ضایع نمی‌کند. ج) قرآن کریم برای زنان حقوق اجتماعی قائل شد. خداوند برای بیان معارف ژرف، زیباترین کلمات را انتخاب کرده است. د) قرآن با این اعجاز، دل‌های آماده را به سوی حق جذب می‌کند. خداوند برای بیان معارف ژرف، زیباترین کلمات را انتخاب کرده است.",
+        a: "الف) قرآن با این اعجاز، دل‌های آماده را به سوی حق جذب می‌کند. خداوند عمل هیچ مرد و زنی را ضایع نمی‌کند. (صحیح)" },
+      { q: "اگر بگوییم: «قرآن کریم کرامت زن و تساوی حقوق وی با مرد در انسانیت را اعلام کرده است» و «بیان مسئولیت‌های اجتماعی و رابطه انسان با سایر انسان‌ها از اهداف قرآن بوده است» به ترتیب کدام‌یک از جنبه‌های اعجاز محتوایی قرآن را ترسیم کرده‌ایم؟ الف) تأثیر ناپذیری از عقاید جاهلیت - انسجام درونی در عین نزول تدریجی ب) تأثیر ناپذیری از عقاید جاهلیت - جامعیت و همه‌جانبه بودن ج) جامعیت و همه‌جانبه بودن - جامعیت و همه‌جانبه بودن د) جامعیت و همه‌جانبه بودن - انسجام درونی در عین نزول تدریجی",
+        a: "ب) تأثیر ناپذیری از عقاید جاهلیت - جامعیت و همه‌جانبه بودن (صحیح)" }
+    ],
+    H: [
+      { q: "آیت را تعریف کنید.", a: "قرآن کریم کارهای خارق‌العاده پیامبران را (که هیچ‌کس بدون اذن و تأیید خدا قادر به انجام آن نبود)، برای اینکه مردم دریابند که وی با خداوند ارتباط دارد، آیت یعنی نشانه و علامت می‌نامد." },
+      { q: "معجزه را تعریف کنید.", a: "اندیشمندان اسلامی کارهای خارق‌العاده پیامبران را (که هیچ‌کس بدون اذن و تأیید خدا قادر به انجام آن نبود)، معجزه می‌نامند زیرا عجز و ناتوانی سایر افراد در این امور آشکار می‌شود." },
+      { q: "تحدّی را تعریف کنید.", a: "خداوند از مخالفان و کسانی که در الهی بودن قرآن شک دارند، می‌خواهد تا یک سوره مانند آن را بیاورند. این مبارزه‌طلبی را تحدّی گویند." }
+    ],
+    Z: [
+      { q: "معجزه آخرین پیامبر الهی چگونه باید باشد؟", a: "باید به گونه‌ای باشد که مردم زمان خودش به معجزه بودن آن اعتراف کنند و آن را فوق توان بشری بدانند و آیندگان هم معجزه بودن آن را تأیید کنند." },
+      { q: "خداوند معجزه اصلی پیامبر را از چه جنسی قرار داد؟ راز آن چه بود؟", a: "کتاب، مردم زمان خودش و آیندگان آن را معجزه بدانند." },
+      { q: "افترای مخالفان قرآن کریم چه بود؟ و نهایت عجز و ناتوانی آنان چگونه ترسیم شده است؟", a: "ادعا می‌کنند قرآن کلام الهی نیست و پیامبر به دروغ آن را به خدا نسبت می‌دهد. شکست در برابر دعوت به تحدّی." },
+      { q: "آسان‌ترین راه برای غیر الهی نشان دادن اسلام و قرآن کریم چیست؟", a: "آوردن سوره‌ای مثل یکی از سوره‌های قرآن." },
+      { q: "کدام جنبه اعجاز قرآن کریم، از همان آغاز نزول مورد توجه همگان حتی مخالفان قرار گرفته بود؟", a: "اعجاز لفظی." },
+      { q: "در صدر اسلام چه چیز سبب شده بود که سران مشرکان، مردم را از شنیدن قرآن کریم منع کنند؟", a: "ساختار زیبا و آهنگ موزون و دلنشین کلمه‌ها و جمله‌ها، شیرینی بیان و رسایی تعبیرات با وجود اختصار." },
+      { q: "فرهنگ چیست؟", a: "مجموعه‌ای از افکار، عقاید، آداب و رسوم است که مردم را کم و بیش تحت تأثیر قرار می‌دهد." },
+      { q: "دو نمونه از نحوه برخورد قرآن کریم با فرهنگ مردم حجاز را بنویسید.", a: "به شدت با آداب جاهلی و رسوم خرافی آن مبارزه کرد، به اصلاح جامعه پرداخت و از موضوعاتی چون عدالت‌خواهی، علم‌دوستی، معنویت و حقوق برابر انسان‌ها سخن گفت." },
+      { q: "دو مورد از نکات علمی که قرآن کریم بدان پرداخته را نام ببرید.", a: "تشبیه زمین به ذلول، انبساط جهان." }
+    ],
+    HH: [
+      { q: "متن‌هایی که مخالفان قرآن کریم از گذشته دور برای غیر الهی نشان دادن قرآن ارائه کرده‌اند، چه سرانجامی داشته است؟", a: "آنان متن‌هایی ارائه کرده‌اند که ممکن است برای افراد غیر متخصص بی‌عیب جلوه کند، اما تاکنون هیچ‌یک از این متن‌ها در مراکز علمی و تخصصی، مورد قبول واقع نشده است و جملگی به فراموشی سپرده شده‌اند." },
+      { q: "اعجاز لفظی قرآن کریم را توضیح دهید؟", a: "خداوند برای بیان معارف ژرف و عمیق قرآن، زیباترین و مناسب‌ترین کلمات و عبارت‌ها را انتخاب کرده است تا به بهترین وجه، معنای مورد نظر را برساند و دل‌های آماده را به سوی حق جذب کند. هر کس با زبان عربی آشنا باشد به محض خواندن قرآن، درمی‌یابد که آیات آن با سایر سخن‌ها کاملاً فرق می‌کند و به شیوه‌ای خاص بیان شده‌اند." },
+      { q: "آثار نوشته‌های دانشمندان و متفکران، چه تفاوتی با آیات قرآن کریم دارد؟", a: "آثار و نوشته‌های اولیه دانشمندان و متفکران با آثار دوران پختگی آنها متفاوت است؛ از این رو معمولاً در نوشته‌های گذشته خود تجدیدنظر، اصلاح و تکمیل می‌کنند. اما قرآن با اینکه در مدت ۲۳ سال به تدریج نازل شده و درباره موضوعات متنوع سخن گفته، هیچ تعارضی بین آیاتش نیست و بلکه همه آیات یکدیگر را تأیید می‌کنند و پس از ۱۴۰۰ سال نیازمند اصلاح نیست." }
+    ]
+  };
+
+  // ===== وضعیت =====
+  var currentSection = null, currentIndex = 0, sectionsQuestions = [], cardFlipped = false;
+  var matchSelected = null, matchPairs = {};
+  var matchAnswers = { "1":"1", "2":"2", "3":"3", "4":"4" };
+
+  // ===== ناوبری =====
+  function backToMenu() {
+    playClick();
+    document.querySelectorAll('.flashcard-screen, .match-screen, .review-screen').forEach(function(el){ el.classList.remove('active'); });
+    document.getElementById('mainMenu').style.display = 'flex';
+    currentSection = null; cardFlipped = false;
+  }
+
+  function startSection(section) {
+    playClick();
+    if (!questionsData[section] || questionsData[section].length === 0) return;
+    currentSection = section;
+    sectionsQuestions = questionsData[section];
+    currentIndex = 0; cardFlipped = false;
+    document.getElementById('mainMenu').style.display = 'none';
+    document.getElementById('flashcardScreen').classList.add('active');
+    showCard(0);
+  }
+
+  function showCard(index) {
+    if (!sectionsQuestions.length) return;
+    currentIndex = index; cardFlipped = false;
+    var inner = document.getElementById('cardInner');
+    inner.classList.remove('flipped');
+    document.getElementById('questionText').textContent = sectionsQuestions[index].q;
+    document.getElementById('answerText').textContent = sectionsQuestions[index].a;
+    document.getElementById('cardCounter').textContent = (index+1) + ' / ' + sectionsQuestions.length;
+    document.getElementById('prevBtn').disabled = (index === 0);
+    document.getElementById('nextBtn').disabled = (index === sectionsQuestions.length - 1);
+    var sa = document.querySelector('.scroll-area');
+    if (sa) sa.scrollTop = 0;
+  }
+
+  function flipCard() {
+    playFlip();
+    cardFlipped = !cardFlipped;
+    document.getElementById('cardInner').classList.toggle('flipped', cardFlipped);
+  }
+
+  function prevCard() { if (currentIndex > 0) { playClick(); showCard(currentIndex - 1); } }
+  function nextCard() { if (currentIndex < sectionsQuestions.length - 1) { playClick(); showCard(currentIndex + 1); } }
+
+  // ===== جورکردنی =====
+  function startMatch() {
+    playClick();
+    document.getElementById('mainMenu').style.display = 'none';
+    document.getElementById('matchScreen').classList.add('active');
+    resetMatch();
+  }
+
+  function resetMatch() {
+    playClick();
+    matchSelected = null; matchPairs = {};
+    document.getElementById('matchMsg').textContent = '';
+    document.querySelectorAll('.match-item').forEach(function(el){ el.classList.remove('selected','matched','wrong-flash'); });
+  }
+
+  function selectMatch(el) {
+    if (el.classList.contains('matched')) return;
+    playClick();
+    var col = el.getAttribute('data-col'), id = el.getAttribute('data-id');
+    if (col === 'b' && !matchSelected) return;
+    if (col === 'a') {
+      if (matchSelected && matchSelected.getAttribute('data-col') === 'a') matchSelected.classList.remove('selected');
+      el.classList.add('selected'); matchSelected = el;
+    } else if (col === 'b' && matchSelected && matchSelected.getAttribute('data-col') === 'a') {
+      var aId = matchSelected.getAttribute('data-id');
+      if (matchAnswers[aId] === id) {
+        matchSelected.classList.remove('selected');
+        matchSelected.classList.add('matched'); el.classList.add('matched');
+        matchPairs[aId] = id; matchSelected = null; playSuccess();
+        if (Object.keys(matchPairs).length === 4) document.getElementById('matchMsg').textContent = '🎉 تبریک! همه موارد را درست جور کردید!';
+      } else {
+        playWrong(); el.classList.add('wrong-flash');
+        setTimeout(function(){ el.classList.remove('wrong-flash'); }, 400);
+        matchSelected.classList.remove('selected'); matchSelected = null;
+      }
+    }
+  }
+
+  // ===== مرور =====
+  function startReview() {
+    playClick();
+    document.getElementById('mainMenu').style.display = 'none';
+    document.getElementById('reviewScreen').classList.add('active');
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var allQ = [];
+    ['A','B','P','H','Z','HH'].forEach(function(sec){ if (questionsData[sec]) questionsData[sec].forEach(function(q){ allQ.push(q); }); });
+    allQ.forEach(function(item, i){
+      var div = document.createElement('div'); div.className = 'review-item';
+      div.innerHTML = '<div class="rq">' + (i+1) + '. ' + item.q + '</div><div class="ra">✅ ' + item.a + '</div>';
+      list.appendChild(div);
+    });
+  }
+
+  // فعال‌سازی صدا با اولین کلیک
+  document.body.addEventListener('click', initAudio, { once: true });
+</script>
+</body>
+</html>

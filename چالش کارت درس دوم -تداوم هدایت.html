@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلش کارت های آموزشی - تداوم هدایت</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f0f4ff 0%, #fdf8ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            color: #1a2a4a;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* === شناسنامه اثر === */
+        .identity-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 20px 30px;
+            box-shadow: 0 15px 30px -10px rgba(10, 30, 80, 0.15), 0 0 0 1px rgba(255, 215, 0, 0.3) inset;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .identity-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .identity-card h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0b1d3a;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .identity-card .lesson-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1b7e4b;
+            margin-bottom: 4px;
+        }
+
+        .identity-card .main-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #000000;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        .creator-badge {
+            background: linear-gradient(145deg, #f5e6b0, #e6d18a);
+            color: #3a2e0a;
+            padding: 12px 28px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 6px 14px rgba(200, 170, 50, 0.3), 0 2px 0 #c4a43a inset;
+            border: 1px solid #dbbf5a;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .creator-badge span {
+            display: block;
+            font-weight: 500;
+        }
+
+        .source-text {
+            font-size: 0.85rem;
+            color: #6a3f9c;
+            font-weight: 500;
+            margin-top: 6px;
+            background: rgba(106, 63, 156, 0.06);
+            padding: 8px 16px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* === دکمه‌های منو === */
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.25), 0 4px 0 rgba(0, 0, 0, 0.1) inset;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+            transform: translateY(0);
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.35);
+            filter: brightness(1.05);
+        }
+
+        .menu-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-btn .badge-count {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-1 { background: linear-gradient(135deg, #1e2a5a, #2a3f7e); }
+        .btn-2 { background: linear-gradient(135deg, #0f6b7a, #1c8a9c); }
+        .btn-3 { background: linear-gradient(135deg, #5b3f8a, #7a5aaa); }
+        .btn-5 { background: linear-gradient(135deg, #8b3a5a, #b04a70); }
+        .btn-6 { background: linear-gradient(135deg, #2a6b4a, #3a8a5e); }
+        .btn-review { background: linear-gradient(135deg, #3a2a6a, #4a3a8a); border: 1px solid #ffd700; }
+
+        /* === صفحه فلش کارت === */
+        .flashcard-screen {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .flashcard-screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 5px;
+        }
+
+        .back-to-menu {
+            background: #1e2a5a;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 14px rgba(20, 30, 70, 0.3);
+            transition: 0.2s;
+        }
+
+        .back-to-menu:hover {
+            background: #2a3f7e;
+            transform: scale(1.02);
+        }
+
+        .card-counter {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2a3f7e;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(6px);
+            border: 1px solid #d0d9f0;
+        }
+
+        /* === بدنه کارت — ارتفاع پویا === */
+        .card-scene {
+            width: 100%;
+            height: 380px; /* مقدار پیش‌فرض، توسط JS تغییر می‌کند */
+            min-height: 320px;
+            max-height: 580px;
+            perspective: 1800px;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: height 0.35s ease;
+        }
+
+        .card-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 30px;
+            box-shadow: 0 25px 40px -15px rgba(10, 20, 50, 0.4);
+        }
+
+        .card-3d.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 30px;
+            padding: 20px 22px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 215, 0, 0.2) inset;
+        }
+
+        .card-face.front {
+            background: linear-gradient(145deg, #f9fcff, #eef3ff);
+            border: 2px solid #c0d0f0;
+        }
+
+        .card-face.back {
+            background: linear-gradient(145deg, #f5f9ff, #e8f0fe);
+            border: 2px solid #b8c8e8;
+            transform: rotateY(180deg);
+        }
+
+        /* ناحیه متن — وسط‌چین */
+        .text-area {
+            flex: 1;
+            overflow-y: auto;
+            width: 100%;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0b1d3a;
+            line-height: 1.95;
+            white-space: pre-line;
+            text-align: center;
+            width: 100%;
+            margin: 0;
+        }
+
+        .answer-text {
+            font-size: 1.12rem;
+            font-weight: 500;
+            color: #1a3a5a;
+            line-height: 1.95;
+            white-space: pre-line;
+            text-align: center;
+            width: 100%;
+            margin: 0;
+        }
+
+        /* دکمه راهنما در پایین کارت، جدا از متن */
+        .tap-hint {
+            margin-top: 10px;
+            background: linear-gradient(145deg, #ffd966, #e6c04a);
+            color: #1e2a5a;
+            padding: 11px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            box-shadow: 0 6px 0 #b89a2a, 0 8px 16px rgba(180, 150, 30, 0.3);
+            letter-spacing: 0.5px;
+            display: block;
+            text-align: center;
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+
+        /* === دکمه‌های ناوبری === */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .nav-btn.prev {
+            background: #ffffff;
+            color: #1e2a5a;
+            border: 2px solid #b0c0e0;
+        }
+
+        .nav-btn.prev:hover {
+            background: #eef3ff;
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(135deg, #1e2a5a, #2a3f7e);
+            color: #fff;
+        }
+
+        .nav-btn.next:hover {
+            background: linear-gradient(135deg, #2a3f7e, #3a4f8e);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .nav-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        /* === مرور تمام سوالات === */
+        .review-all {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            background: #fff;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .review-all.active {
+            display: flex;
+        }
+
+        .review-item {
+            border-bottom: 1px solid #e0e8f5;
+            padding: 16px 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-q {
+            font-weight: 700;
+            color: #1e2a5a;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            white-space: pre-line;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .review-a {
+            color: #3a4a6a;
+            font-size: 1rem;
+            line-height: 1.8;
+            padding: 0 14px;
+            border-right: 3px solid #ffd966;
+            border-left: 3px solid #ffd966;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #eef3ff; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b0c0e0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a9ac0; }
+
+        @media (max-width: 700px) {
+            .identity-card h1 { font-size: 1.2rem; }
+            .identity-card .lesson-title { font-size: 1rem; }
+            .identity-card .main-title { font-size: 1.6rem; }
+            .creator-badge { font-size: 0.85rem; padding: 10px 18px; }
+            .source-text { font-size: 0.7rem; }
+            .menu-btn { font-size: 1rem; padding: 14px 20px; }
+            .question-text { font-size: 1.02rem; line-height: 1.9; }
+            .answer-text { font-size: 0.96rem; line-height: 1.9; }
+            .nav-btn { font-size: 0.95rem; padding: 12px; }
+            .tap-hint { font-size: 0.9rem; padding: 10px 20px; }
+        }
+
+        @media (max-width: 400px) {
+            .question-text { font-size: 0.93rem; line-height: 1.85; }
+            .answer-text { font-size: 0.9rem; line-height: 1.85; }
+            .card-face { padding: 16px 12px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- === شناسنامه اثر === -->
+        <div class="identity-card">
+            <h1>فلش کارت های آموزشی</h1>
+            <div class="lesson-title">دین و زندگی یازدهم انسانی درس دوم</div>
+            <div class="main-title">تداوم هدایت</div>
+            <div class="creator-badge">
+                پدیدآورنده : فاطمه میرزائی مقدم
+                <span>استان لرستان - منطقه زاغه</span>
+            </div>
+            <div class="source-text">منبع: سوالات مفهومی دبیرخانه راهبری کشوری دین و زندگی - مستقر در استان کرمانشاه</div>
+        </div>
+
+        <!-- === منوی اصلی === -->
+        <div id="mainMenu" class="menu-buttons">
+            <button class="menu-btn btn-1" onclick="openSection(0)">
+                <span>الف) تدبر در آیات و حدیث</span>
+                <span class="badge-count">۴ سوال</span>
+            </button>
+            <button class="menu-btn btn-2" onclick="openSection(1)">
+                <span>ب) درستی و نادرستی گزاره ها</span>
+                <span class="badge-count">۵ سوال</span>
+            </button>
+            <button class="menu-btn btn-3" onclick="openSection(2)">
+                <span>ج) گزینه صحیح</span>
+                <span class="badge-count">۵ سوال</span>
+            </button>
+            <button class="menu-btn btn-5" onclick="openSection(3)">
+                <span>د) پاسخ کوتاه</span>
+                <span class="badge-count">۷ سوال</span>
+            </button>
+            <button class="menu-btn btn-6" onclick="openSection(4)">
+                <span>هـ) پاسخ تشریحی</span>
+                <span class="badge-count">۱ سوال</span>
+            </button>
+            <button class="menu-btn btn-review" onclick="showReviewAll()">
+                <span>📚 مرور تمام سوالات</span>
+                <span class="badge-count">۲۲ سوال</span>
+            </button>
+        </div>
+
+        <!-- === صفحه نمایش فلش کارت === -->
+        <div id="flashcardScreen" class="flashcard-screen">
+            <div class="top-bar">
+                <button class="back-to-menu" onclick="backToMenu()">← بازگشت به منو</button>
+                <div class="card-counter" id="cardCounter">۱ از ۴</div>
+            </div>
+            <div class="card-scene" id="cardScene" onclick="flipCard()">
+                <div class="card-3d" id="card3d">
+                    <div class="card-face front">
+                        <div class="text-area">
+                            <div class="question-text" id="questionText">سوال</div>
+                        </div>
+                        <div class="tap-hint">👆 برای دیدن پاسخ ضربه بزنید</div>
+                    </div>
+                    <div class="card-face back">
+                        <div class="text-area">
+                            <div class="answer-text" id="answerText">پاسخ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn prev" id="prevBtn" onclick="event.stopPropagation(); prevCard()">→ قبلی</button>
+                <button class="nav-btn next" id="nextBtn" onclick="event.stopPropagation(); nextCard()">بعدی ←</button>
+            </div>
+        </div>
+
+        <!-- === صفحه مرور تمام سوالات === -->
+        <div id="reviewScreen" class="review-all">
+            <div class="top-bar" style="position: sticky; top: 0; background: #fff; z-index: 10; padding: 10px 0; border-bottom: 1px solid #e0e8f5;">
+                <button class="back-to-menu" onclick="backToMenu()">← بازگشت به منو</button>
+                <div class="card-counter">مرور تمام سوالات</div>
+            </div>
+            <div id="reviewList"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        //  داده‌های سوالات (بر اساس فایل جدید + اصلاح کامل املایی)
+        // ============================================
+        const sections = [
+            {
+                title: 'الف) تدبر در آیات و حدیث',
+                cards: [
+                    {
+                        q: 'مفهوم آیه شریفه «و ما محمد الا رسول قد خلت من قبله رسل» را بنویسید.',
+                        a: 'حضرت محمد (ص) نه تنها پیامبران گذشته را انکار و رد نمی‌کرد، بلکه آن‌ها را تصدیق و خود را ادامه‌دهنده راه آنان معرفی می‌کرد.'
+                    },
+                    {
+                        q: 'حدیث شریف «اَنا معاشر الانبیا امرنا ان نکلّم الناس على قدر عقولهم» در مقام تبیین چه موضوعی است؟',
+                        a: 'در مقام توضیح این موضوع است که بیان هر پیامبری مناسب سطح فهم و درک مردم زمان خود بوده است.'
+                    },
+                    {
+                        q: 'طبق آیه شریفه «قطعاً دین نزد خدا اسلام است.... اهل کتاب در آن، راه مخالفت نپیمودند مگر پس از آنکه به حقانیت آن آگاه شدند، آن هم به دلیل رشک و حسدی که میان آنان وجود داشت.» هیچ تضاد ذاتی میان تمام ادیان الهی وجود ندارد و اگر اختلافی بین اهل کتاب دیده می‌شود ناشی از چیست؟',
+                        a: 'ناشی از رشک و حسادت اهل کتاب پس از آگاهی از حقانیت دین است.'
+                    },
+                    {
+                        q: 'با توجه به آیه شریفه «خداوند از دین، همان را برایتان بیان کرد که نوح را بدان سفارش نمود، و آنچه را ما به نوح وحی کردیم و به ابراهیم و موسی و عیسی توصیه نمودیم، این بود که دین را به پا دارید، و در آن تفرقه نکنید.» خداوند به حضرت نوح و سایر پیامبران چه سفارشی فرموده است؟',
+                        a: 'دین را به پا دارید و در آن تفرقه نکنید.'
+                    }
+                ]
+            },
+            {
+                title: 'ب) درستی و نادرستی گزاره ها',
+                cards: [
+                    {
+                        q: 'درستی یا نادرستی: طبق آموزه‌های قرآن کریم، ماموریت مشترک همه پیامبران به پا داشتن دین واحد الهی و دوری از اختلاف و تفرقه در دین است.',
+                        a: 'درست ✓'
+                    },
+                    {
+                        q: 'درستی یا نادرستی: سبب وجود ادیان مختلف، ایستادگی رهبران دینی در برابر پیامبر جدید برای حفظ منافع دنیوی بود.',
+                        a: 'نادرست ✗'
+                    },
+                    {
+                        q: 'درستی یا نادرستی: ایمان قلبی به چهار اصل اعتقادی توحید، معاد، عدل و نبوت نتیجه اندیشه در خود و جهان هستی است.',
+                        a: 'درست ✓'
+                    },
+                    {
+                        q: 'درستی یا نادرستی: دوست داشتن فضائل اخلاقی و بیزاری از رذائل از دستورات دین در عرصه عمل است.',
+                        a: 'نادرست ✗'
+                    },
+                    {
+                        q: 'درستی یا نادرستی: دوست داشتن عدالت از دستورات دین اسلام در عرصه ایمان است.',
+                        a: 'نادرست ✗'
+                    }
+                ]
+            },
+            {
+                title: 'ج) گزینه صحیح',
+                cards: [
+                    {
+                        q: 'اعتقاد به یک برنامه کلی برای دستیابی به هدف مشترک برخاسته از چیست و برنامه مشترکی که خداوند به انسان‌ها داده است چه نام دارد؟\n۱- فطرت مشترک - توحید\n۲- عصمت پیامبران - اسلام\n۳- فطرت مشترک - اسلام\n۴- عصمت پیامبران - توحید',
+                        a: '۳- فطرت مشترک - اسلام ✓'
+                    },
+                    {
+                        q: 'دلیل فراموش شدن تدریجی تعلیمات انبیا چیست و نشانه تحریف آن تعلیمات کدام است؟\n۱- ابتدایی بودن سطح فرهنگ و زندگی اجتماعی و عدم توسعه کتابت - تفاوت در فروع\n۲- ابتدایی بودن سطح فرهنگ و زندگی اجتماعی و عدم توسعه کتابت - تغییر در اصول\n۳- رشد تدریجی سطح فکر و اندیشه و امور مربوط به آن مانند دانش و فرهنگ - تفاوت در فروع',
+                        a: '۲- ابتدایی بودن سطح فرهنگ و زندگی اجتماعی و عدم توسعه کتابت - تغییر در اصول ✓'
+                    },
+                    {
+                        q: 'بر اساس تعلیم اسلامی، راهی که خداوند برای هدایت ما انسان‌ها در اختیارمان نهاده کدام است و ریشه در کدام صفات الهی دارد؟\n۱- مسیر فطری تکامل، رحمت و عدل الهی\n۲- راه مستقیم خوشبختی، لطف و رحمت الهی\n۳- راه مستقیم خوشبختی، رحمت و عدل الهی\n۴- مسیر فطری تکامل، لطف و رحمت الهی',
+                        a: '۲- راه مستقیم خوشبختی، لطف و رحمت الهی ✓'
+                    },
+                    {
+                        q: 'خواسته خداوند متعال در این دین که آیین حضرت ابراهیم علیه السلام بوده از اهل ایمان کدام است؟\n۱- با بهره‌گیری از قدرت تفکر به عنوان یک سرمایه فطری به ایمان قلبی دست یابند.\n۲- به سبب ویژگی‌های فطری مشترک به کمال مشترکی که در مخلوقات جهان است برسند.\n۳- بدون در نظر گرفتن تفاوت‌ها در دستورات فرعی پیامبران به دنبال کسب فضایل اخلاقی باشند.\n۴- با بهره‌مندی از محتوای یکسان دعوت همه پیامبران در عرصه عمل برای انجام احکام آنان تلاش کنند.',
+                        a: '۱- با بهره‌گیری از قدرت تفکر به عنوان یک سرمایه فطری به ایمان قلبی دست یابند. ✓'
+                    },
+                    {
+                        q: 'هر یک از مواد «دوری از شرک»، «بنای جامعه عدالت‌محور» و «ترک محرمات» به ترتیب از دستورات دین اسلام در کدام عرصه است؟\n۱- عمل - عمل - عمل\n۲- عمل - ایمان - ایمان\n۳- ایمان - ایمان - عمل\n۴- ایمان - عمل - عمل',
+                        a: '۴- ایمان - عمل - عمل ✓'
+                    }
+                ]
+            },
+            {
+                title: 'د) پاسخ کوتاه',
+                cards: [
+                    {
+                        q: 'در آیات قرآن چه کسی به عنوان پدر معنوی مسلمانان معرفی شده است؟',
+                        a: 'حضرت ابراهیم علیه السلام.'
+                    },
+                    {
+                        q: 'از نگاه اندیشمندان اسلامی، تفاوت تعالیم انبیاء مربوط به چه اموری و متناسب با چه بوده است؟',
+                        a: 'تعالیم انبیاء در برخی احکام فرعی و متناسب با زمان و سطح آگاهی‌های مردم و نیازهای هر دوره تفاوت‌هایی با یکدیگر داشته است.'
+                    },
+                    {
+                        q: 'پندار غلط یهودیان و مسیحیان در مورد حضرت ابراهیم چه بود و قرآن کریم چه موردی را به آن‌ها یادآور می‌شود؟',
+                        a: 'یهودیان حضرت ابراهیم را یهودی می‌دانستند و مسیحیان ایشان را مسیحی؛ و قرآن کریم به آن‌ها یادآور می‌شود که ابراهیم نه یهودی است نه مسیحی، بلکه یکتاپرست و مسلمان است.'
+                    },
+                    {
+                        q: 'وعده آمدن پیامبر اکرم صلی الله علیه و آله و سلم در کدام یک از کتب آسمانی داده شده است؟',
+                        a: 'در کتب تورات و انجیل.'
+                    },
+                    {
+                        q: 'عکس‌العمل بزرگان یهودی در مواجهه با رسالت پیامبر اکرم صلی الله علیه و آله و سلم چه بود؟',
+                        a: 'بزرگان یهودی و مسیحی رسالت پیامبر را انکار کردند و حتی به مبارزه با ایشان برخاستند.'
+                    },
+                    {
+                        q: 'هر یک از موارد «جاودانگی عدالت‌طلبی در میان انسان‌ها» و «بیان دوباره تعالیم اصیل» با کدام یک از علل فرستادن پیامبران متعدد مرتبط است؟',
+                        a: '«جاودانگی عدالت‌طلبی در میان انسان‌ها» با «استمرار و پیوستگی در دعوت» و «بیان دوباره تعالیم اصیل» با «تحریف تعلیمات پیامبران پیشین» مرتبط است.'
+                    },
+                    {
+                        q: 'هنگامی که پیامبری به رسالت مبعوث می‌شد، خواسته‌اش از مردم چه بود؟',
+                        a: 'پیامبر جدید از مردم می‌خواست به دستور خداوند از او پیروی کنند و یاری‌اش دهند.'
+                    }
+                ]
+            },
+            {
+                title: 'هـ) پاسخ تشریحی',
+                cards: [
+                    {
+                        q: 'چرا لازم بود تا در هر عصر و دوره‌ای پیامبران جدیدی مبعوث شوند؟',
+                        a: 'این امر به دلیل رشد تدریجی فکر و اندیشه و امور مربوط به آن مانند دانش، فرهنگ و مانند آن می‌باشد. به همین دلیل لازم بود تا در هر عصر و دوره‌ای پیامبران جدیدی مبعوث شوند تا همان اصول ثابت دین الهی را در خور فهم و اندیشه انسان‌های دوران خود بیان کنند و متناسب با درک آن‌ها سخن گویند.'
+                    }
+                ]
+            }
+        ];
+
+        // ============================================
+        //  صداگذاری
+        // ============================================
+        let audioCtx = null;
+
+        function playClickSound(type = 'click') {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'flip') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(900, now + 0.08);
+                    osc.frequency.exponentialRampToValueAtTime(500, now + 0.15);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(750, now);
+                    osc.frequency.exponentialRampToValueAtTime(950, now + 0.06);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                }
+            } catch (e) { /* بی‌صدا */ }
+        }
+
+        // ============================================
+        //  متغیرهای جهانی
+        // ============================================
+        let currentCardIndex = 0;
+        let currentCards = [];
+        let isFlipped = false;
+
+        // ============================================
+        //  تنظیم ارتفاع پویا بر اساس طول متن
+        // ============================================
+        function adjustCardHeight() {
+            const scene = document.getElementById('cardScene');
+            if (!scene) return;
+
+            // ارتفاع را از طول بلندترین متن (سوال یا پاسخ) محاسبه می‌کنیم
+            const qEl = document.getElementById('questionText');
+            const aEl = document.getElementById('answerText');
+            if (!qEl || !aEl) return;
+
+            const qLen = qEl.textContent.length;
+            const aLen = aEl.textContent.length;
+            const maxLen = Math.max(qLen, aLen);
+
+            // محاسبه ارتفاع تقریبی با توجه به طول متن
+            // متن کوتاه (زیر ۸۰ کاراکتر): ۳۲۰px
+            // متن متوسط (۸۰ تا ۲۰۰): ۴۲۰px
+            // متن بلند (۲۰۰ تا ۳۵۰): ۵۰۰px
+            // متن خیلی بلند (بالای ۳۵۰): ۵۸۰px
+            let height;
+            if (maxLen < 80) {
+                height = 320;
+            } else if (maxLen < 160) {
+                height = 380;
+            } else if (maxLen < 250) {
+                height = 450;
+            } else if (maxLen < 350) {
+                height = 510;
+            } else {
+                height = 580;
+            }
+
+            // محدودیت‌های واکنش‌گرا
+            if (window.innerWidth <= 700) {
+                height = Math.min(height + 30, 600);
+            }
+            if (window.innerWidth <= 400) {
+                height = Math.min(height + 20, 580);
+            }
+
+            scene.style.height = height + 'px';
+        }
+
+        // ============================================
+        //  توابع نمایش
+        // ============================================
+        function openSection(index) {
+            playClickSound('click');
+            const section = sections[index];
+
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('flashcardScreen').classList.remove('active');
+            document.getElementById('reviewScreen').classList.remove('active');
+
+            currentCards = section.cards;
+            currentCardIndex = 0;
+            isFlipped = false;
+
+            document.getElementById('flashcardScreen').classList.add('active');
+            document.getElementById('flashcardScreen').style.display = 'flex';
+            document.getElementById('reviewScreen').classList.remove('active');
+
+            renderCard();
+        }
+
+        function renderCard() {
+            const card = currentCards[currentCardIndex];
+            if (!card) return;
+
+            document.getElementById('questionText').textContent = card.q;
+            document.getElementById('answerText').textContent = card.a;
+            document.getElementById('cardCounter').textContent = (currentCardIndex + 1) + ' از ' + currentCards.length;
+
+            const card3d = document.getElementById('card3d');
+            card3d.classList.remove('flipped');
+            isFlipped = false;
+
+            // بازگشت اسکرول
+            document.querySelectorAll('.text-area').forEach(ta => ta.scrollTop = 0);
+
+            // تنظیم ارتفاع پویا
+            adjustCardHeight();
+
+            document.getElementById('prevBtn').disabled = currentCardIndex === 0;
+            document.getElementById('nextBtn').disabled = currentCardIndex === currentCards.length - 1;
+        }
+
+        function flipCard() {
+            const card3d = document.getElementById('card3d');
+            card3d.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+            playClickSound('flip');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < currentCards.length - 1) {
+                playClickSound('click');
+                currentCardIndex++;
+                renderCard();
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                playClickSound('click');
+                currentCardIndex--;
+                renderCard();
+            }
+        }
+
+        function backToMenu() {
+            playClickSound('click');
+            document.getElementById('flashcardScreen').classList.remove('active');
+            document.getElementById('flashcardScreen').style.display = 'none';
+            document.getElementById('reviewScreen').classList.remove('active');
+            document.getElementById('mainMenu').style.display = 'flex';
+            document.getElementById('card3d').classList.remove('flipped');
+            isFlipped = false;
+        }
+
+        // ============================================
+        //  مرور تمام سوالات
+        // ============================================
+        function showReviewAll() {
+            playClickSound('click');
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('flashcardScreen').classList.remove('active');
+            document.getElementById('flashcardScreen').style.display = 'none';
+
+            const reviewScreen = document.getElementById('reviewScreen');
+            reviewScreen.classList.add('active');
+            reviewScreen.style.display = 'flex';
+
+            const list = document.getElementById('reviewList');
+            list.innerHTML = '';
+
+            sections.forEach((section) => {
+                const header = document.createElement('h3');
+                header.style.cssText = 'color: #1e2a5a; margin: 20px 0 10px; font-size: 1.2rem; border-right: 4px solid #ffd966; padding-right: 12px; text-align:center;';
+                header.textContent = section.title;
+                list.appendChild(header);
+
+                section.cards.forEach(card => {
+                    const item = document.createElement('div');
+                    item.className = 'review-item';
+                    item.innerHTML = `<div class="review-q">${card.q}</div><div class="review-a">${card.a}</div>`;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        // ============================================
+        //  آماده‌سازی اولیه + واکنش به تغییر اندازه صفحه
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('mainMenu').style.display = 'flex';
+            document.getElementById('flashcardScreen').style.display = 'none';
+            document.getElementById('reviewScreen').style.display = 'none';
+        });
+
+        window.addEventListener('resize', () => {
+            if (document.getElementById('flashcardScreen').classList.contains('active')) {
+                adjustCardHeight();
+            }
+        });
+
+        document.body.addEventListener('click', () => {
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>

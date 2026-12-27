@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلش کارت دین و زندگی - درس سوم</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        /* شناسنامه اثر */
+        .header-container { text-align: center; margin-bottom: 30px; width: 100%; max-width: 650px; }
+        .sub-title { font-size: 1.4rem; font-weight: 700; color: #1e3a8a; margin-bottom: 5px; }
+        .lesson-title { font-size: 1.3rem; font-weight: 700; color: #2e7d32; margin-bottom: 10px; }
+        .main-title { font-size: 2.2rem; font-weight: 900; color: #111; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .id-card {
+            background: linear-gradient(145deg, #fef9c3, #fde68a);
+            border-radius: 50px; padding: 20px 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1), inset 0 -3px 5px rgba(255,255,255,0.7), inset 0 3px 5px rgba(0,0,0,0.05);
+            border: 2px solid #d4c9a8; margin-bottom: 15px;
+            display: flex; flex-direction: column; gap: 5px;
+        }
+        .id-card .creator { font-size: 1.3rem; font-weight: 700; color: #1e3a8a; }
+        .id-card .location { font-size: 1.1rem; color: #1e3a8a; }
+        .source { font-size: 1rem; color: #6b21a8; font-weight: 600; }
+
+        /* منوی دکمه‌ها */
+        .menu-container {
+            display: flex; flex-direction: column; align-items: center; gap: 15px;
+            width: 100%; max-width: 650px;
+        }
+        .menu-btn {
+            width: 100%; padding: 18px 20px; font-size: 1.2rem; font-weight: 700;
+            font-family: 'Vazirmatn', sans-serif; color: #fff; border: none; border-radius: 15px;
+            cursor: pointer; transition: all 0.2s ease;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2), 0 10px 15px rgba(0,0,0,0.1);
+            position: relative; top: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .menu-btn:active { top: 4px; box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 5px 10px rgba(0,0,0,0.1); }
+        .btn-1 { background: linear-gradient(145deg, #1e3a8a, #1e2a5a); }
+        .btn-2 { background: linear-gradient(145deg, #0d9488, #0f766e); }
+        .btn-3 { background: linear-gradient(145deg, #8b5cf6, #6d28d9); }
+        .btn-4 { background: linear-gradient(145deg, #d97706, #b45309); }
+        .btn-5 { background: linear-gradient(145deg, #be123c, #9f1239); }
+        .btn-6 { background: linear-gradient(145deg, #4b5563, #374151); }
+        .btn-review { background: linear-gradient(145deg, #f59e0b, #d97706); margin-top: 10px; }
+
+        /* صفحه فلش کارت */
+        .flashcard-screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 650px; }
+        .flashcard-screen.active { display: flex; }
+
+        .top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .back-btn {
+            background: linear-gradient(145deg, #475569, #334155); color: #fff; border: none;
+            padding: 10px 20px; border-radius: 10px; font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+        .back-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+        .card-counter { font-size: 1.1rem; font-weight: 700; color: #1e3a8a; background: #e2e8f0; padding: 5px 15px; border-radius: 20px; }
+
+        /* کارت سه بعدی با ارتفاع پویا */
+        .card-scene { 
+            width: 100%; 
+            perspective: 1200px; 
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+            max-height: 550px;
+            transition: height 0.3s ease;
+        }
+        .card { 
+            width: 100%; 
+            position: relative; 
+            transition: transform 0.6s, height 0.3s ease; 
+            transform-style: preserve-3d; 
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1), 0 5px 10px rgba(0,0,0,0.05);
+        }
+        .card.is-flipped { transform: rotateY(180deg); }
+
+        .card-front, .card-back {
+            position: absolute; top: 0; left: 0; width: 100%;
+            backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            border-radius: 20px; padding: 25px 30px 60px 30px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1), 0 5px 10px rgba(0,0,0,0.05);
+            overflow-y: auto;
+            min-height: 200px;
+            max-height: 500px;
+        }
+        .card-front { background: linear-gradient(145deg, #ffffff, #f1f5f9); border: 3px solid #1e3a8a; color: #1e293b; }
+        .card-back { background: linear-gradient(145deg, #f0fdfa, #ccfbf1); border: 3px solid #0d9488; color: #0f172a; transform: rotateY(180deg); }
+
+        .card-text { 
+            font-size: 1.25rem; 
+            font-weight: 700; 
+            line-height: 1.9; 
+            margin-bottom: 20px; 
+            width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .tap-hint {
+            position: absolute; bottom: 15px; font-size: 1rem; color: #64748b;
+            background: rgba(255,255,255,0.95); padding: 8px 16px; border-radius: 20px;
+            font-weight: 600; border: 1px solid #cbd5e1; animation: pulse 2s infinite;
+            z-index: 5;
+        }
+        @keyframes pulse { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
+
+        .nav-buttons { display: flex; gap: 15px; width: 100%; }
+        .nav-btn {
+            flex: 1; padding: 15px; border: none; border-radius: 12px;
+            font-family: 'Vazirmatn', sans-serif; font-size: 1.1rem; font-weight: 700;
+            color: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+        }
+        .nav-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .prev-btn { background: linear-gradient(145deg, #8b5cf6, #6d28d9); }
+        .next-btn { background: linear-gradient(145deg, #0d9488, #0f766e); }
+
+        .card-front::-webkit-scrollbar, .card-back::-webkit-scrollbar { width: 8px; }
+        .card-front::-webkit-scrollbar-track, .card-back::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .card-front::-webkit-scrollbar-thumb, .card-back::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* ========== استایل جور کردنی ========== */
+        .match-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 20px;
+            padding: 10px;
+            max-height: 100%;
+            overflow-y: auto;
+        }
+
+        .match-row {
+            display: flex;
+            gap: 15px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .match-left, .match-right {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .match-item {
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            user-select: none;
+        }
+
+        .match-left .match-item {
+            background: linear-gradient(145deg, #eff6ff, #dbeafe);
+            border-color: #93c5fd;
+            color: #1e3a8a;
+        }
+
+        .match-right .match-item {
+            background: linear-gradient(145deg, #f0fdfa, #ccfbf1);
+            border-color: #5eead4;
+            color: #0f766e;
+        }
+
+        .match-item:hover {
+            transform: scale(1.02);
+        }
+
+        .match-item.selected {
+            border-color: #f59e0b;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+            transform: scale(1.03);
+        }
+
+        .match-item.matched {
+            background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+            border-color: #22c55e;
+            color: #166534;
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .match-item.wrong {
+            border-color: #ef4444;
+            background: #fee2e2;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .match-reset-btn {
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: linear-gradient(145deg, #475569, #334155);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+
+        .match-reset-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        .match-complete-msg {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #16a34a;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .main-title { font-size: 1.8rem; }
+            .card-text { font-size: 1.05rem; }
+            .menu-btn { font-size: 1rem; padding: 14px; }
+            .match-row { flex-direction: column; }
+            .match-item { font-size: 0.95rem; padding: 12px; }
+            .card-front, .card-back { padding: 20px 20px 55px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شناسنامه اثر -->
+    <div class="header-container">
+        <div class="sub-title">فلش کارت های آموزشی</div>
+        <div class="lesson-title">دین و زندگی یازدهم انسانی درس سوم</div>
+        <div class="main-title">آخرین پیامبر</div>
+        <div class="id-card">
+            <div class="creator">پدیدآورنده: فاطمه میرزائی مقدم</div>
+            <div class="location">استان لرستان - منطقه زاغه</div>
+        </div>
+        <div class="source">منبع: سوالات مفهومی دبیرخانه راهبری کشوری دین و زندگی - مستقر در استان کرمانشاه</div>
+    </div>
+
+    <!-- منوی اصلی -->
+    <div id="menu" class="menu-container">
+        <button class="menu-btn btn-1" data-section="section1">الف) تدبر در آیات و حدیث</button>
+        <button class="menu-btn btn-2" data-section="section2">ب) درست و نادرست و جای خالی</button>
+        <button class="menu-btn btn-3" data-section="section3">ج) گزینه صحیح</button>
+        <button class="menu-btn btn-4" data-section="section4">د) کشف ارتباط (جور کردنی)</button>
+        <button class="menu-btn btn-5" data-section="section5">هـ) پاسخ کوتاه</button>
+        <button class="menu-btn btn-6" data-section="section6">و) پاسخ تشریحی</button>
+        <button class="menu-btn btn-review" data-section="review">مرور تمام سوالات</button>
+    </div>
+
+    <!-- صفحه نمایش فلش کارت -->
+    <div id="flashcardScreen" class="flashcard-screen">
+        <div class="top-bar">
+            <button class="back-btn" id="backToMenuBtn">بازگشت به منو</button>
+            <div class="card-counter" id="cardCounter">1 / 1</div>
+        </div>
+
+        <div class="card-scene" id="cardScene">
+            <div class="card" id="flashcard">
+                <div class="card-front" id="cardFront">
+                    <div class="card-text" id="questionText">سوال</div>
+                    <div class="tap-hint">برای دیدن پاسخ ضربه بزنید</div>
+                </div>
+                <div class="card-back" id="cardBack">
+                    <div class="card-text" id="answerText">پاسخ</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn prev-btn" id="prevBtn">سوال قبلی</button>
+            <button class="nav-btn next-btn" id="nextBtn">سوال بعدی</button>
+        </div>
+    </div>
+
+    <!-- صفحه جور کردنی -->
+    <div id="matchScreen" class="flashcard-screen">
+        <div class="top-bar">
+            <button class="back-btn" id="backToMenuBtnMatch">بازگشت به منو</button>
+            <div class="card-counter">کشف ارتباط</div>
+        </div>
+
+        <div class="card" style="cursor: default; transform: none; height: auto; min-height: 400px;">
+            <div class="card-front" style="position: relative; transform: none; height: auto; min-height: 400px; border-color: #d97706;">
+                <div class="match-container" id="matchContainer">
+                    <!-- محتوای جور کردنی اینجا ساخته می‌شود -->
+                </div>
+                <button class="match-reset-btn" id="matchResetBtn">شروع مجدد</button>
+                <div class="match-complete-msg" id="matchCompleteMsg" style="display: none;">🎉 تبریک! همه موارد را درست جور کردید!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== تولید صدا با Web Audio API ==========
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playClickSound() {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + 0.1);
+            } catch (e) {}
+        }
+
+        function playFlipSound() {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + 0.15);
+            } catch (e) {}
+        }
+
+        function playSuccessSound() {
+            try {
+                const ctx = getAudioContext();
+                const notes = [523.25, 659.25, 783.99];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.2);
+                    osc.start(ctx.currentTime + i * 0.1);
+                    osc.stop(ctx.currentTime + i * 0.1 + 0.2);
+                });
+            } catch (e) {}
+        }
+
+        function playErrorSound() {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + 0.2);
+            } catch (e) {}
+        }
+
+        // ========== داده‌های سوالات (کامل و اصلاح‌شده) ==========
+        const sections = {
+            section1: {
+                title: "الف) تدبر در آیات و حدیث",
+                questions: [
+                    { 
+                        q: "آیه «وَلَکِن رَسُولَ اللَّهِ وَخَاتَمَ النَّبِیِّینَ» (سوره احزاب/40) چه مطلبی را در مورد پیامبر(ص) بیان می‌کند؟", 
+                        a: "پیامبر اکرم (ص) فرستاده خدا است. خاتم و پایان بخش پیامبران است." 
+                    },
+                    { 
+                        q: "با توجه به آیه «قُولُوا آمَنَّا بِاللَّهِ وَمَا أُنزِلَ إِلَىٰ إِبْرَاهِیمَ وَإِسْمَاعِیلَ وَإِسْحَاقَ وَیَعْقُوبَ وَالْأَسْبَاطِ وَمَا أُوتِیَ مُوسَىٰ وَعِیسَىٰ وَمَا أُوتِیَ النَّبِیُّونَ مِن رَّبِّهِمْ لَا نُفَرِّقُ بَیْنَ أَحَدٍ مِّنْهُمْ وَنَحْنُ لَهُ مُسْلِمُونَ» (بقره/136) به سوالات زیر پاسخ دهید: الف) خداوند از مردم خواسته که به چه چیزهایی ایمان بیاورند؟ ب) عبارت «لَا نُفَرِّقُ بَیْنَ أَحَدٍ مِّنْهُمْ» بیانگر چیست؟", 
+                        a: "الف) ایمان به خدا و ایمان به پیامبر اسلام (ص) و ایمان به تمام پیامبران قبل از اسلام (ص) ب) میان هیچ یک از ایشان فرق نمی‌گذاریم." 
+                    }
+                ]
+            },
+            section2: {
+                title: "ب) درست و نادرست و جای خالی",
+                questions: [
+                    { q: "درست و نادرست: یکی از عوامل ختم نبوت پویایی و روز آمد بودن دین اسلام است.", a: "صحیح" },
+                    { q: "درست و نادرست: اگر کسی به اولین پیامبر الهی ایمان بیاورد، در واقع به تمام پیامبران بعدی ایمان آورده است.", a: "غلط" },
+                    { q: "درست و نادرست: دینی می‌تواند برای همیشه ماندگار باشد که بتواند به همه سوال‌ها و نیازهای انسان در همه مکان‌ها و زمان‌ها پاسخ دهد.", a: "صحیح" }
+                ]
+            },
+            section3: {
+                title: "ج) گزینه صحیح",
+                questions: [
+                    { q: "گزینه صحیح: عبارت «لا ضرر و لا ضرار فی الاسلام» به کدام‌یک از عوامل ختم نبوت اشاره دارد؟ الف) حفظ قرآن کریم از تحریف ب) وجود امام معصوم بعد از پیامبر ج) پویایی و روز آمد بودن دین اسلام", a: "ج) پویایی و روز آمد بودن دین اسلام" },
+                    { q: "گزینه صحیح: هر یک از موارد «داد و ستد با دیگران»، «چگونگی تامین امنیت» و «ازدواج و تشکیل خانواده» به ترتیب به کدام‌یک از نیازهای انسان اشاره دارد؟ الف) ثابت-متغیر-ثابت ب) متغیر-متغیر-ثابت ج) ثابت-ثابت-متغیر", a: "الف) ثابت-متغیر-ثابت" }
+                ]
+            },
+            section5: {
+                title: "هـ) پاسخ کوتاه",
+                questions: [
+                    { q: "پاسخ کوتاه: وجود دو یا چند دین در یک زمان نشانگر چیست؟", a: "نشانگر آن است که پیروان پیامبر قبلی به آخرین پیامبر ایمان نیاورده‌اند. این کار به معنای سرپیچی از فرمان خدا و عدم پیروی از پیامبران گذشته است." },
+                    { q: "پاسخ کوتاه: آمدن پیامبر جدید و آوردن کتاب جدید نشانگر چیست؟", a: "نشانگر آن است که بخشی از تعلیمات پیامبر قبلی اکنون نمی‌تواند پاسخ‌گوی نیازهای مردم باشد." },
+                    { q: "پاسخ کوتاه: چرا تعیین زمان ختم نبوت با خداوند است؟", a: "از آنجا که خداوند پیامبران را می‌فرستد و اوست که نیاز یا عدم نیاز به پیامبر را در هر زمان تشخیص می‌دهد و می‌داند که عوامل ختم نبوت فراهم شده یا نه." },
+                    { q: "پاسخ کوتاه: منظور از قاعده «لا ضرر و لا ضرار فی الاسلام» چیست؟", a: "اسلام با ضرر دیدن و ضرر رساندن مخالف است که بسیاری از مقررات اسلامی را کنترل می‌کند." },
+                    { q: "پاسخ کوتاه: چه دینی می‌تواند برای همیشه ماندگار باشد؟", a: "دینی که بتواند به همه‌ی سوال‌ها و نیازهای انسان‌ها در همه مکان‌ها و زمان‌ها پاسخ بدهد." },
+                    { q: "پاسخ کوتاه: عدم نیاز به «تصحیح قرآن کریم» معلول و نتیجه‌ی چه چیزی است؟", a: "حفظ قرآن کریم از تحریف و کم و زیاد شدن." },
+                    { q: "پاسخ کوتاه: اگر عده‌ای از آمدن دین جدید آگاه نشدند چه سرنوشت اخروی در انتظار آن‌ها است؟", a: "چنین افرادی نزد خداوند عذر دارند. اگر مطابق دین خود عمل کرده باشند پاداش خود را می‌گیرند." }
+                ]
+            },
+            section6: {
+                title: "و) پاسخ تشریحی",
+                questions: [
+                    { q: "پاسخ تشریحی: تعیین زمان ختم نبوت با چه کسی است؟ چرا؟ با ذکر یک مثال پاسخ خود را توضیح دهید.", a: "با خدا است زیرا اوست که دقیقا می‌داند عوامل ختم نبوت فراهم شده یا نه. قبلا یکی از عوامل بی‌نیازی از آمدن پیامبر جدید حفظ کتاب آسمانی از تحریف و وجود آن در میان مردم است اما تشخیص این که در چه زمانی مردم به مرحله‌ای می‌رسند که می‌توانند کتاب آسمانی خود را حفظ کنند در توانایی ایشان نیست فقط خداوند چنین علمی دارد." },
+                    { q: "پاسخ تشریحی: عوامل بی‌نیازی از پیامبر جدید را نام ببرید.", a: "۱) آمادگی جامعه بشری برای دریافت برنامه کامل زندگی ۲) حفظ قرآن کریم از تحریف ۳) وجود امام معصوم پس از پیامبر اکرم (ص) ۴) پویایی و روز آمد بودن دین اسلام" },
+                    { q: "پاسخ تشریحی: آمادگی جوامع بشری برای دریافت برنامه‌ی کامل زندگی از عوامل بی‌نیازی از پیامبر جدید است. آن را توضیح دهید.", a: "در عصر نزول قرآن با اینکه سطح فرهنگی پایینی داشتند، اما آمادگی فکری و فرهنگی جوامع مختلف به میزانی بود که می‌توانست کامل‌ترین برنامه زندگی را دریافت و حفظ کند و به کمک آن پاسخ نیازهای فردی و اجتماعی خود را بدست آورد. با ورود اسلام به سرزمین‌های دیگر مانند ایران و عراق و مصر و شام نهضت علمی و فرهنگی بزرگی آغاز شد و دانشمندان و عالمان فراوانی ظهور کردند." },
+                    { q: "پاسخ تشریحی: حفظ قرآن کریم از تحریف از عوامل بی‌نیازی از پیامبر جدید است. آن را توضیح دهید.", a: "با تلاش و کوشش مسلمانان و در پرتو عنایت الهی و با اهتمامی که پیامبر اکرم (ص) در جمع‌آوری و حفظ قرآن داشت این کتاب دچار تحریف نشد و هیچ کلمه‌ای بر آن اضافه نشد." },
+                    { q: "پاسخ تشریحی: چه ویژگی‌هایی سبب پویایی و روز آمد بودن دین اسلام شد؟ نام ببرید و یک مورد را توضیح دهید.", a: "(۱) توجه به نیازهای متغیر در عین توجه به نیازهای ثابت (۲) وجود قوانین تنظیم‌کننده" }
+                ]
+            }
+        };
+
+        // داده‌های جور کردنی (کشف ارتباط)
+        const matchData = [
+            { id: 1, left: "عامل ختم نبوت", right: "پویایی و روز آمد بودن دین اسلام" },
+            { id: 2, left: "اختیارات حاکم اسلامی", right: "مقررات ویژه برای صادرات و واردات" },
+            { id: 3, left: "حفظ قرآن کریم", right: "عدم نیاز آن به تصحیح" },
+            { id: 4, left: "نیاز ثابت", right: "داد و ستد با دیگران" }
+        ];
+
+        // ========== متغیرهای وضعیت ==========
+        let currentQuestionIndex = 0;
+        let questions = [];
+        let isFlipped = false;
+        let selectedLeft = null;
+        let matchedPairs = 0;
+
+        // ========== عناصر DOM ==========
+        const menu = document.getElementById('menu');
+        const flashcardScreen = document.getElementById('flashcardScreen');
+        const matchScreen = document.getElementById('matchScreen');
+        const flashcard = document.getElementById('flashcard');
+        const cardScene = document.getElementById('cardScene');
+        const cardFront = document.getElementById('cardFront');
+        const cardBack = document.getElementById('cardBack');
+        const questionText = document.getElementById('questionText');
+        const answerText = document.getElementById('answerText');
+        const cardCounter = document.getElementById('cardCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const backToMenuBtn = document.getElementById('backToMenuBtn');
+        const backToMenuBtnMatch = document.getElementById('backToMenuBtnMatch');
+        const matchContainer = document.getElementById('matchContainer');
+        const matchResetBtn = document.getElementById('matchResetBtn');
+        const matchCompleteMsg = document.getElementById('matchCompleteMsg');
+
+        // ========== تنظیم ارتفاع پویا ==========
+        function adjustCardHeight() {
+            cardFront.style.height = 'auto';
+            cardBack.style.height = 'auto';
+            const frontHeight = cardFront.scrollHeight;
+            const backHeight = cardBack.scrollHeight;
+            let maxHeight = Math.max(frontHeight, backHeight) + 10;
+            const minHeight = 220;
+            const maxAllowed = 500;
+            maxHeight = Math.min(Math.max(maxHeight, minHeight), maxAllowed);
+            cardFront.style.height = maxHeight + 'px';
+            cardBack.style.height = maxHeight + 'px';
+            cardScene.style.height = maxHeight + 'px';
+            flashcard.style.height = maxHeight + 'px';
+        }
+
+        // ========== توابع فلش کارت ==========
+        function startSection(sectionId) {
+            playClickSound();
+            if (sectionId === 'review') {
+                questions = [];
+                for (let key in sections) {
+                    if (sections[key].questions) {
+                        questions = questions.concat(sections[key].questions);
+                    }
+                }
+            } else {
+                if (!sections[sectionId]) return;
+                questions = sections[sectionId].questions;
+            }
+
+            if (!questions || questions.length === 0) return;
+
+            currentQuestionIndex = 0;
+            isFlipped = false;
+            flashcard.classList.remove('is-flipped');
+            menu.style.display = 'none';
+            flashcardScreen.classList.add('active');
+            updateCard();
+        }
+
+        function goBackToMenu() {
+            playClickSound();
+            menu.style.display = 'flex';
+            flashcardScreen.classList.remove('active');
+            matchScreen.classList.remove('active');
+            isFlipped = false;
+            flashcard.classList.remove('is-flipped');
+            cardFront.style.height = '';
+            cardBack.style.height = '';
+            cardScene.style.height = '';
+            flashcard.style.height = '';
+        }
+
+        function updateCard() {
+            if (!questions.length) return;
+            const q = questions[currentQuestionIndex];
+            questionText.textContent = q.q;
+            answerText.textContent = q.a;
+            cardCounter.textContent = `${currentQuestionIndex + 1} / ${questions.length}`;
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = currentQuestionIndex === questions.length - 1;
+            if (isFlipped) {
+                flashcard.classList.remove('is-flipped');
+                isFlipped = false;
+            }
+            adjustCardHeight();
+        }
+
+        function flipCard() {
+            playFlipSound();
+            flashcard.classList.toggle('is-flipped');
+            isFlipped = !isFlipped;
+            setTimeout(adjustCardHeight, 50);
+        }
+
+        function nextCard() {
+            playClickSound();
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                updateCard();
+            }
+        }
+
+        function prevCard() {
+            playClickSound();
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                updateCard();
+            }
+        }
+
+        // ========== توابع جور کردنی ==========
+        function startMatch() {
+            playClickSound();
+            menu.style.display = 'none';
+            flashcardScreen.classList.remove('active');
+            matchScreen.classList.add('active');
+            initMatch();
+        }
+
+        function initMatch() {
+            selectedLeft = null;
+            matchedPairs = 0;
+            matchCompleteMsg.style.display = 'none';
+            matchContainer.innerHTML = '';
+
+            const row = document.createElement('div');
+            row.className = 'match-row';
+
+            const leftCol = document.createElement('div');
+            leftCol.className = 'match-left';
+
+            const rightCol = document.createElement('div');
+            rightCol.className = 'match-right';
+
+            const shuffledRight = [...matchData].sort(() => Math.random() - 0.5);
+
+            matchData.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'match-item';
+                div.textContent = item.left;
+                div.dataset.id = item.id;
+                div.dataset.side = 'left';
+                div.addEventListener('click', () => handleMatchClick(div));
+                leftCol.appendChild(div);
+            });
+
+            shuffledRight.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'match-item';
+                div.textContent = item.right;
+                div.dataset.id = item.id;
+                div.dataset.side = 'right';
+                div.addEventListener('click', () => handleMatchClick(div));
+                rightCol.appendChild(div);
+            });
+
+            row.appendChild(leftCol);
+            row.appendChild(rightCol);
+            matchContainer.appendChild(row);
+        }
+
+        function handleMatchClick(el) {
+            if (el.classList.contains('matched')) return;
+
+            playClickSound();
+
+            if (el.dataset.side === 'left') {
+                document.querySelectorAll('.match-left .match-item.selected').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                el.classList.add('selected');
+                selectedLeft = el;
+                return;
+            }
+
+            if (el.dataset.side === 'right') {
+                if (!selectedLeft) {
+                    el.classList.add('wrong');
+                    playErrorSound();
+                    setTimeout(() => el.classList.remove('wrong'), 500);
+                    return;
+                }
+
+                if (selectedLeft.dataset.id === el.dataset.id) {
+                    selectedLeft.classList.remove('selected');
+                    selectedLeft.classList.add('matched');
+                    el.classList.add('matched');
+                    selectedLeft = null;
+                    matchedPairs++;
+                    playSuccessSound();
+
+                    if (matchedPairs === matchData.length) {
+                        matchCompleteMsg.style.display = 'block';
+                        setTimeout(() => playSuccessSound(), 300);
+                    }
+                } else {
+                    el.classList.add('wrong');
+                    playErrorSound();
+                    setTimeout(() => el.classList.remove('wrong'), 500);
+                }
+            }
+        }
+
+        // ========== اتصال رویدادها (بدون تکرار) ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.menu-btn').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    if (sectionId === 'section4') {
+                        startMatch();
+                    } else if (sectionId) {
+                        startSection(sectionId);
+                    }
+                });
+            });
+
+            backToMenuBtn.addEventListener('click', goBackToMenu);
+            backToMenuBtnMatch.addEventListener('click', goBackToMenu);
+
+            // هر دکمه فقط یک بار به تابع مربوطه متصل است
+            prevBtn.addEventListener('click', prevCard);
+            nextBtn.addEventListener('click', nextCard);
+
+            flashcard.addEventListener('click', flipCard);
+
+            matchResetBtn.addEventListener('click', function() {
+                playClickSound();
+                initMatch();
+            });
+
+            document.body.addEventListener('click', function() {
+                getAudioContext();
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>

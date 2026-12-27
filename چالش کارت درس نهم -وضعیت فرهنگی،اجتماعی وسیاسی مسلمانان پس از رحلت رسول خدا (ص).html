@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلش کارت های آموزشی - دین و زندگی یازدهم انسانی درس نهم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #f0f4f8 0%, #e8eef5 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px 40px;
+    color: #1a2a4a;
+}
+
+/* ===== شناسنامه اثر ===== */
+.header-id {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 18px 20px 15px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(10, 30, 60, 0.08), 0 2px 8px rgba(10, 30, 60, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.header-id .line1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0b1e3a;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.header-id .line2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2e7d5e;
+    margin-bottom: 6px;
+}
+
+.header-id .line3 {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #111;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    line-height: 1.5;
+}
+
+.creator-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #f5e6c8, #e8d5a8);
+    border-radius: 50px;
+    padding: 10px 28px;
+    box-shadow: 0 6px 16px rgba(180, 140, 60, 0.25), inset 0 -2px 4px rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(200, 170, 100, 0.5);
+    margin-bottom: 8px;
+}
+
+.creator-badge p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4a3520;
+    line-height: 1.6;
+}
+
+.header-id .source {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6a3d9a;
+    margin-top: 6px;
+}
+
+/* ===== دکمه بازگشت به منو ===== */
+.back-to-menu-btn {
+    display: none;
+    margin: 0 auto 18px;
+    padding: 10px 32px;
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(192, 57, 43, 0.35);
+    transition: all 0.25s;
+    z-index: 10;
+}
+
+.back-to-menu-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(192, 57, 43, 0.45);
+}
+
+/* ===== منوی دکمه ها ===== */
+.menu-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.menu-btn {
+    padding: 16px 24px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    box-shadow: 0 6px 20px rgba(10, 30, 60, 0.2), 0 2px 6px rgba(10, 30, 60, 0.1);
+    position: relative;
+    overflow: hidden;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-btn::after {
+    content: '❯';
+    font-size: 1.2rem;
+    opacity: 0.7;
+    transition: transform 0.3s;
+}
+
+.menu-btn:hover::after {
+    transform: translateX(-6px);
+}
+
+.menu-btn:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 12px 28px rgba(10, 30, 60, 0.3);
+}
+
+.menu-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-1 { background: linear-gradient(135deg, #0b1e3a, #1a3a6a); }
+.btn-2 { background: linear-gradient(135deg, #1a6a5a, #2e9e7e); }
+.btn-3 { background: linear-gradient(135deg, #5a3a8a, #7a5aaa); }
+.btn-4 { background: linear-gradient(135deg, #b8860b, #d4a020); color: #1a1a1a; }
+.btn-5 { background: linear-gradient(135deg, #0b1e3a, #2e5a8a); }
+.btn-6 { background: linear-gradient(135deg, #8a2a5a, #b04a7a); }
+.btn-review {
+    background: linear-gradient(135deg, #1a1a2a, #3a3a5a);
+    margin-top: 8px;
+    border: 2px dashed rgba(255,255,255,0.3);
+}
+
+/* ===== صحنه فلش کارت ===== */
+.flashcard-scene {
+    display: none;
+    width: 100%;
+    max-width: 720px;
+    perspective: 1400px;
+    margin-bottom: 20px;
+}
+
+.flashcard-scene.active {
+    display: block;
+}
+
+/* شمارنده بالای کارت */
+.counter-top {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.counter {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0b1e3a;
+    background: #fff;
+    padding: 8px 24px;
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #d0e0f0;
+}
+
+/* ظرف کارت */
+.card-wrapper {
+    width: 100%;
+    min-height: 460px;
+    position: relative;
+    transition: transform 0.75s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.card-wrapper.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 28px;
+    padding: 24px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(10, 30, 60, 0.15), 0 4px 12px rgba(10, 30, 60, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.card-front {
+    background: linear-gradient(145deg, #ffffff, #f0f6fc);
+    color: #0b1e3a;
+}
+
+.card-back {
+    background: linear-gradient(145deg, #0b1e3a, #1a3a6a);
+    color: #fff;
+    transform: rotateY(180deg);
+}
+
+.card-front .card-label,
+.card-back .card-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 4px 18px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.card-front .card-label {
+    background: #e8f0f8;
+    color: #1a3a6a;
+}
+
+.card-back .card-label {
+    background: rgba(255, 255, 255, 0.15);
+    color: #e8d5a8;
+}
+
+/* ظرف متن با اسکرول مستقل */
+.card-text-scroll {
+    width: 100%;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 10px 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #a0b8d0 #e8eef5;
+    display: block;
+}
+
+.card-text-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+.card-text-scroll::-webkit-scrollbar-track {
+    background: #e8eef5;
+    border-radius: 10px;
+}
+.card-text-scroll::-webkit-scrollbar-thumb {
+    background: #a0b8d0;
+    border-radius: 10px;
+}
+.card-text-scroll::-webkit-scrollbar-thumb:hover {
+    background: #7a9ab8;
+}
+
+.card-text {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 2;
+    width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    text-align: center;
+    display: block;
+}
+
+.card-front .card-text {
+    color: #0b1e3a;
+}
+
+.card-back .card-text {
+    color: #f0f6fc;
+    font-size: 1.15rem;
+}
+
+/* دکمه ضربه بزنید - بیرون از کارت */
+.tap-hint-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.tap-hint {
+    padding: 14px 36px;
+    background: linear-gradient(135deg, #d4a020, #e8c040);
+    color: #1a1a1a;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(212, 160, 32, 0.4);
+    transition: all 0.25s;
+    animation: pulse-gold 2s infinite;
+}
+
+.tap-hint:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(212, 160, 32, 0.55);
+}
+
+@keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 6px 18px rgba(212, 160, 32, 0.4); }
+    50% { box-shadow: 0 6px 28px rgba(212, 160, 32, 0.7); }
+}
+
+/* ===== ناوبری کارت ===== */
+.card-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.nav-btn {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 14px rgba(10, 30, 60, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-btn.prev {
+    background: linear-gradient(135deg, #1a3a6a, #2a5a9a);
+    color: #fff;
+}
+
+.nav-btn.next {
+    background: linear-gradient(135deg, #2e7d5e, #3ea07e);
+    color: #fff;
+}
+
+.nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.nav-btn:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(10, 30, 60, 0.25);
+}
+
+/* ===== کشف ارتباط ===== */
+.match-container {
+    display: none;
+    width: 100%;
+    max-width: 800px;
+    margin-top: 10px;
+}
+
+.match-container.active {
+    display: block;
+}
+
+.match-title {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0b1e3a;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.match-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.match-row {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    flex-wrap: wrap;
+}
+
+.match-item {
+    flex: 1 1 220px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 70px;
+    line-height: 1.7;
+}
+
+.match-left {
+    background: linear-gradient(135deg, #e8f0f8, #d0e0f0);
+    color: #0b1e3a;
+    border-color: #a0c0e0;
+}
+
+.match-right {
+    background: linear-gradient(135deg, #f5e6c8, #edd9b0);
+    color: #4a3520;
+    border-color: #d4a020;
+}
+
+.match-item.selected {
+    border-color: #2e7d5e;
+    box-shadow: 0 0 0 3px rgba(46, 125, 94, 0.3);
+    transform: scale(1.02);
+}
+
+.match-item.matched {
+    border-color: #2e7d5e;
+    background: linear-gradient(135deg, #c8e6d8, #a8d8c0);
+    color: #0b3a2a;
+    cursor: default;
+    opacity: 0.85;
+}
+
+.match-item.matched::after {
+    content: ' ✓';
+    font-weight: 900;
+    color: #2e7d5e;
+    margin-right: 6px;
+}
+
+.match-feedback {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    min-height: 30px;
+}
+
+.match-feedback.success { color: #2e7d5e; }
+.match-feedback.error { color: #c0392b; }
+
+/* ===== مرور تمام سوالات ===== */
+.review-container {
+    display: none;
+    width: 100%;
+    max-width: 850px;
+    margin-top: 10px;
+}
+
+.review-container.active {
+    display: block;
+}
+
+.review-title {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0b1e3a;
+    margin-bottom: 18px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.review-item {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(10, 30, 60, 0.07);
+    border-right: 6px solid #d4a020;
+    transition: transform 0.2s;
+}
+
+.review-item:hover {
+    transform: translateX(-4px);
+}
+
+.review-q {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #0b1e3a;
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+.review-a {
+    font-size: 1.02rem;
+    font-weight: 400;
+    color: #2a4a6a;
+    line-height: 1.9;
+    padding-right: 12px;
+    border-right: 3px solid #2e7d5e;
+}
+
+@media (max-width: 600px) {
+    .header-id .line1 { font-size: 1.2rem; }
+    .header-id .line2 { font-size: 1rem; }
+    .header-id .line3 { font-size: 1.3rem; }
+    .creator-badge { padding: 8px 18px; }
+    .creator-badge p { font-size: 0.85rem; }
+    .header-id .source { font-size: 0.78rem; }
+    .menu-btn { font-size: 0.95rem; padding: 14px 18px; }
+    .card-text { font-size: 1.05rem; }
+    .card-back .card-text { font-size: 1rem; }
+    .card-face { padding: 18px 14px 16px; }
+    .card-wrapper { min-height: 420px; }
+    .nav-btn { padding: 10px 22px; font-size: 0.9rem; }
+    .match-row { flex-direction: column; }
+    .match-item { min-height: 60px; font-size: 0.95rem; }
+    .tap-hint { padding: 10px 26px; font-size: 0.95rem; }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #e8eef5; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #a0b8d0; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #7a9ab8; }
+</style>
+</head>
+<body>
+
+<header class="header-id">
+    <div class="line1">فلش کارت های آموزشی</div>
+    <div class="line2">دین و زندگی یازدهم انسانی درس نهم</div>
+    <div class="line3">وضعیت فرهنگی، اجتماعی و سیاسی مسلمانان، پس از رحلت رسول خدا(ص)</div>
+    <div class="creator-badge">
+        <p>پدیدآورنده : فاطمه میرزائی مقدم</p>
+        <p>استان لرستان - منطقه زاغه</p>
+    </div>
+    <div class="source">منبع: سوالات مفهومی دبیرخانه راهبری کشوری دین و زندگی - مستقر در استان کرمانشاه</div>
+</header>
+
+<button class="back-to-menu-btn" id="backToMenuBtn" onclick="backToMenu()">🔙 بازگشت به منو</button>
+
+<div class="menu-container" id="menuContainer">
+    <button class="menu-btn btn-1" onclick="openSection('tadabbor')">📖 تدبر در آیات و حدیث</button>
+    <button class="menu-btn btn-2" onclick="openSection('dorosti')">✅ درستی و نادرستی گزاره ها</button>
+    <button class="menu-btn btn-3" onclick="openSection('gozine')">🔘 گزینه صحیح</button>
+    <button class="menu-btn btn-4" onclick="openSection('kashf')">🔗 کشف ارتباط (جور کردنی)</button>
+    <button class="menu-btn btn-5" onclick="openSection('pasokh')">📝 پاسخ کوتاه</button>
+    <button class="menu-btn btn-6" onclick="openSection('tashrihi')">📄 پاسخ تشریحی</button>
+    <button class="menu-btn btn-review" onclick="openSection('review')">🔄 مرور تمام سوالات</button>
+</div>
+
+<div class="flashcard-scene" id="flashcardScene">
+    <div class="counter-top">
+        <span class="counter" id="counter">۱ / ۱</span>
+    </div>
+
+    <div class="card-wrapper" id="cardWrapper">
+        <div class="card-face card-front" id="cardFront">
+            <div class="card-label">سوال</div>
+            <div class="card-text-scroll">
+                <div class="card-text" id="questionText"></div>
+            </div>
+        </div>
+        <div class="card-face card-back" id="cardBack">
+            <div class="card-label">پاسخ</div>
+            <div class="card-text-scroll">
+                <div class="card-text" id="answerText"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tap-hint-wrapper">
+        <button class="tap-hint" id="tapHintBtn" onclick="flipCard()">👆 برای دیدن پاسخ ضربه بزنید</button>
+    </div>
+
+    <div class="card-nav" id="cardNav">
+        <button class="nav-btn prev" id="prevBtn" onclick="prevCard()" disabled>◀ قبلی</button>
+        <button class="nav-btn next" id="nextBtn" onclick="nextCard()">بعدی ▶</button>
+    </div>
+</div>
+
+<div class="match-container" id="matchContainer">
+    <div class="match-title">🔗 کشف ارتباط - هر عبارت را به مشکل مربوطه وصل کنید</div>
+    <div class="match-grid" id="matchGrid"></div>
+    <div class="match-feedback" id="matchFeedback"></div>
+</div>
+
+<div class="review-container" id="reviewContainer">
+    <div class="review-title">🔄 مرور تمام سوالات و پاسخ ها</div>
+    <div id="reviewList"></div>
+</div>
+
+<script>
+const sections = {
+    tadabbor: {
+        title: 'تدبر در آیات و حدیث',
+        cards: [
+            {
+                q: 'با تدبر در آیه «وَ مَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ ۚ أَفَإِنْ مَاتَ أَوْ قُتِلَ انْقَلَبْتُمْ عَلَىٰ أَعْقَابِكُمْ ۚ وَ مَنْ يَنْقَلِبْ عَلَىٰ عَقِبَيْهِ فَلَنْ يَضُرَّ اللَّهَ شَيْئًا ۗ وَ سَيَجْزِي اللَّهُ الشَّاكِرِينَ» به سوالات پاسخ دهید:\n\nالف) خداوند چه هشداری به مردم زمان پیامبر می دهد؟',
+                a: 'الف) عدم بازگشت به دوران جاهلیت'
+            },
+            {
+                q: 'با تدبر در آیه «وَ مَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ ۚ أَفَإِنْ مَاتَ أَوْ قُتِلَ انْقَلَبْتُمْ عَلَىٰ أَعْقَابِكُمْ ۚ وَ مَنْ يَنْقَلِبْ عَلَىٰ عَقِبَيْهِ فَلَنْ يَضُرَّ اللَّهَ شَيْئًا ۗ وَ سَيَجْزِي اللَّهُ الشَّاكِرِينَ» به سوالات پاسخ دهید:\n\nب) شکرگزاران واقعی نعمت رسالت چه کسانی هستند؟',
+                a: 'ب) کسانی که به دوران جاهلیت باز نگردند.'
+            },
+            {
+                q: 'حضرت علی (ع) در ضمن سخنان خود و بیم دادن مردم، روزگاری را پیش بینی کردند که دو دسته از مردم گریان خواهند بود، آن دو دسته کدامند؟',
+                a: '۱) دسته ای برای دین خود که آن را از دست داده اند و ۲) دسته ای برای دنیای خود که به آن ترسیده اند.'
+            }
+        ]
+    },
+    dorosti: {
+        title: 'درستی و نادرستی گزاره ها',
+        cards: [
+            {
+                q: 'گزاره: عالی ترین نمونه حکومت اسلامی بعد از پیامبر (ص) را امام علی (ع) عرضه کرد.',
+                a: 'صحیح'
+            },
+            {
+                q: 'گزاره: پس از رحلت رسول خدا (ص) نظام حکومت اسلامی که بر مبنای امامت طراحی شده بود تحقق یافت.',
+                a: 'غلط'
+            },
+            {
+                q: 'گزاره: امام علی (ع) اختلاف و تفرقه میان مسلمانان را موجب سوار شدن بنی امیه بر تخت سلطنت می دانست.',
+                a: 'صحیح'
+            }
+        ]
+    },
+    gozine: {
+        title: 'گزینه صحیح',
+        cards: [
+            {
+                q: 'کدام یک از موارد زیر بازتابی از ارائه الگوهای نامناسب یکی از چالش های عصر ائمه (ع) می باشد؟\n\nالف) دخالت دادن سلیقه شخصی در احکام دینی و گرفتار شدن به اشتباهات بزرگ\n\nب) راهیافتن داستان های خرافی در کتاب های تاریخی و تفسیری\n\nج) برجسته شدن افرادی که در اندیشه و عمل و اخلاق، از معیارهای اسلامی دور بودند',
+                a: 'ج) برجسته شدن افرادی که در اندیشه و عمل و اخلاق، از معیارهای اسلامی دور بودند (صحیح)'
+            },
+            {
+                q: 'کدام مشکل بعد از رحلت رسول خدا (ص) سبب شد که ائمه اطهار (ع) نتوانند مردم آن دوره را با خود همراه کنند؟\n\nالف) تحریف در معارف اسلامی و جعل احادیث\n\nب) تبدیل حکومت عدل نبوی به سلطنت\n\nج) ممنوعیت از نوشتن احادیث پیامبر اکرم (ص)',
+                a: 'ب) تبدیل حکومت عدل نبوی به سلطنت (صحیح)'
+            }
+        ]
+    },
+    kashf: {
+        title: 'کشف ارتباط (جور کردنی)',
+        cards: [],
+        matchPairs: [
+            { left: 'بی بهره ماندن مردم و محققان از یک منبع مهم هدایت', right: 'ممنوعیت از نوشتن احادیث' },
+            { left: 'راهیابی مطالب خرافی به کتاب های تاریخی و تفسیری', right: 'تحریف در معارف اسلامی و جعل احادیث' },
+            { left: 'در انزوا قرار گرفتن شخصیت های اصیل اسلامی', right: 'ارائه الگوهای نامناسب' }
+        ]
+    },
+    pasokh: {
+        title: 'پاسخ کوتاه',
+        cards: [
+            {
+                q: 'نتیجه خروج جریان رهبری از مسیر امامت، پس از رحلت رسول خدا (ص) چه بود؟',
+                a: 'نظام حکومت اسلامی که بر مبنای امامت طراحی شده بود، تحقق نیافت و امامان معصوم با وجود حضور در جامعه، فاقد قدرت و امکانات لازم برای اجرای همه جانبه مسئولیت های خود شدند.'
+            },
+            {
+                q: 'حضرت علی (ع) در ضمن سخنان خود مسلمانان را نسبت به چه موضوعی بیم می داد؟',
+                a: 'امیرالمؤمنین علی (ع) بارها مسلمانان را نسبت به ضعف و سستی شان در مبارزه با حکومت بنی امیه بیم می داد.'
+            },
+            {
+                q: 'چه عواملی سبب شد که با وجود روش سلطنتی بنی امیه و بنی عباس و ظلم و ستم ایشان، اسلام همچنان باقی ماند؟',
+                a: '۱) تحول معنوی و فرهنگی ایجاد شده در عصر پیامبر (ص) ۲) دو میراث گرانقدر آن حضرت: قرآن کریم و ائمه (علیهم السلام)'
+            },
+            {
+                q: 'مهم ترین چالش های عصر ائمه (ع) را نام ببرید.',
+                a: '۱) ممنوعیت نوشتن احادیث پیامبر اکرم (ص) ۲) تحریف در معارف اسلامی و جعل احادیث ۳) ارائه الگوهای نامناسب ۴) تبدیل حکومت عدل نبوی به سلطنت'
+            },
+            {
+                q: 'چرا با وجود اینکه سال ها بعد منع نوشتن حدیث برداشته شد اما احادیث زیادی جعل یا تحریف شد؟',
+                a: 'به دلیل عدم حضور اصحاب پیامبر در میان مردم، به دلیل فوت یا شهادت، احادیث زیادی جعل یا تحریف شد.'
+            },
+            {
+                q: 'پیامد زیان بار تحریف معارف اسلامی و جعل احادیث توسط برخی از علمای وابسته به قدرت و اهل کتاب چه بود؟',
+                a: 'این مطالب به کتاب های تاریخی و تفسیری راه یافت و سبب گمراهی بسیاری از مسلمانان شد.'
+            },
+            {
+                q: 'پیامد روش سلطنتی بنی امیه و بنی عباس چه بود؟',
+                a: 'این تغییر مسیر، جامعه مؤمن و فداکار عصر پیامبر اکرم (ص) را به جامعه های راحت طلب و بی توجه به سیره و روش پیامبر اکرم تبدیل کرد.'
+            },
+            {
+                q: 'تبدیل جامعه مؤمن و فداکار عصر پیامبر به جامعه ای راحت طلب و تسلیم چه پیامدی را به همراه داشت؟',
+                a: 'سبب شد که ائمه اطهار (ع) با مشکلات زیادی روبه رو شوند و نتوانند مردمان آن دوره را با خود همراه کنند.'
+            }
+        ]
+    },
+    tashrihi: {
+        title: 'پاسخ تشریحی',
+        cards: [
+            {
+                q: 'چرا امامان معصوم با وجود حضور در جامعه، فاقد قدرت و امکانات لازم برای اجرای همه جانبه مسئولیت های خود شدند؟',
+                a: 'پس از رحلت رسول خدا حوادثی رخ داد که رهبری امت را از مسیری که پیامبر اسلام برنامه ریزی کرده و بدان فرمان داده بود، خارج کرد و در نتیجه، نظام حکومت اسلامی که بر مبنای امامت طراحی شده بود، تحقق نیافت.'
+            },
+            {
+                q: 'نتایج نامطلوب منع نوشتن احادیث رسول اکرم (ص) چه بود؟ (۲ مورد ذکر شود)',
+                a: '۱) احتمال خطا در نقل احادیث افزایش یافت و امکان کم و زیاد شدن عبارت ها یا فراموش شدن اصل حدیث فراهم شد.\n۲) بسیاری از مردم و محققان از یک منبع مهم هدایت بی بهره ماندند و به ناچار، سلیقه شخصی را در احکام دینی دخالت دادند و گرفتار اشتباهات بزرگ شدند.'
+            }
+        ]
+    }
+};
+
+let currentSection = null;
+let currentCardIndex = 0;
+let currentCards = [];
+let isFlipped = false;
+
+let audioCtx = null;
+
+function playClickSound(type = 'click') {
+    try {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(700, now);
+            osc.frequency.exponentialRampToValueAtTime(500, now + 0.06);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.start(now);
+            osc.stop(now + 0.1);
+        } else if (type === 'flip') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(400, now);
+            osc.frequency.exponentialRampToValueAtTime(800, now + 0.12);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        } else if (type === 'nav') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600, now);
+            osc.frequency.exponentialRampToValueAtTime(900, now + 0.08);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        } else if (type === 'match') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(500, now);
+            osc.frequency.exponentialRampToValueAtTime(1000, now + 0.1);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        } else if (type === 'error') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.exponentialRampToValueAtTime(150, now + 0.15);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.18);
+        }
+    } catch (e) {}
+}
+
+function openSection(sectionKey) {
+    playClickSound('click');
+    currentSection = sectionKey;
+    document.getElementById('menuContainer').style.display = 'none';
+    document.getElementById('backToMenuBtn').style.display = 'block';
+    document.getElementById('flashcardScene').classList.remove('active');
+    document.getElementById('matchContainer').classList.remove('active');
+    document.getElementById('reviewContainer').classList.remove('active');
+
+    if (sectionKey === 'review') {
+        showReview();
+        return;
+    }
+    if (sectionKey === 'kashf') {
+        showMatch();
+        return;
+    }
+
+    currentCards = sections[sectionKey].cards;
+    currentCardIndex = 0;
+    isFlipped = false;
+
+    if (currentCards.length === 0) {
+        alert('سوالی برای این بخش تعریف نشده است.');
+        backToMenu();
+        return;
+    }
+    showFlashcard();
+}
+
+function showFlashcard() {
+    document.getElementById('flashcardScene').classList.add('active');
+    document.getElementById('matchContainer').classList.remove('active');
+    document.getElementById('reviewContainer').classList.remove('active');
+    updateCardContent();
+}
+
+function updateCardContent() {
+    const card = currentCards[currentCardIndex];
+    document.getElementById('questionText').textContent = card.q;
+    document.getElementById('answerText').textContent = card.a;
+
+    const wrapper = document.getElementById('cardWrapper');
+    wrapper.classList.remove('flipped');
+    isFlipped = false;
+
+    document.getElementById('counter').textContent = `${toPersianNum(currentCardIndex + 1)} / ${toPersianNum(currentCards.length)}`;
+    document.getElementById('prevBtn').disabled = currentCardIndex === 0;
+    document.getElementById('nextBtn').disabled = currentCardIndex === currentCards.length - 1;
+
+    document.querySelectorAll('.card-text-scroll').forEach(el => el.scrollTop = 0);
+}
+
+function flipCard() {
+    playClickSound('flip');
+    const wrapper = document.getElementById('cardWrapper');
+    if (!isFlipped) {
+        wrapper.classList.add('flipped');
+        isFlipped = true;
+    } else {
+        wrapper.classList.remove('flipped');
+        isFlipped = false;
+    }
+}
+
+function nextCard() {
+    if (currentCardIndex < currentCards.length - 1) {
+        playClickSound('nav');
+        currentCardIndex++;
+        updateCardContent();
+    }
+}
+
+function prevCard() {
+    if (currentCardIndex > 0) {
+        playClickSound('nav');
+        currentCardIndex--;
+        updateCardContent();
+    }
+}
+
+// ============================================================
+//  کشف ارتباط (جور کردنی) - با شافل کاملاً مستقل و مطمئن
+// ============================================================
+let selectedLeft = null;
+let selectedRight = null;
+let matchedCount = 0;
+
+function showMatch() {
+    playClickSound('click');
+    document.getElementById('matchContainer').classList.add('active');
+    document.getElementById('flashcardScene').classList.remove('active');
+    document.getElementById('reviewContainer').classList.remove('active');
+
+    const pairs = sections.kashf.matchPairs;
+    const grid = document.getElementById('matchGrid');
+    grid.innerHTML = '';
+    selectedLeft = null;
+    selectedRight = null;
+    matchedCount = 0;
+
+    const leftColumn = document.createElement('div');
+    leftColumn.style.flex = '1';
+    leftColumn.style.display = 'flex';
+    leftColumn.style.flexDirection = 'column';
+    leftColumn.style.gap = '14px';
+
+    const rightColumn = document.createElement('div');
+    rightColumn.style.flex = '1';
+    rightColumn.style.display = 'flex';
+    rightColumn.style.flexDirection = 'column';
+    rightColumn.style.gap = '14px';
+
+    const leftItems = pairs.map((p, i) => ({ id: i, text: p.left }));
+    const rightItems = pairs.map((p, i) => ({ id: i, text: p.right }));
+
+    // شافل مستقل و مطمئن: اگر ترتیب سمت راست با سمت چپ یکسان شد، دوباره شافل کن
+    shuffleArray(leftItems);
+    shuffleArray(rightItems);
+    let attempts = 0;
+    while (arraysHaveSameIdOrder(leftItems, rightItems) && attempts < 10) {
+        shuffleArray(rightItems);
+        attempts++;
+    }
+    // اگر بعد از ۱۰ بار هنوز یکسان بود، یک جایگشت دستی اعمال کن
+    if (arraysHaveSameIdOrder(leftItems, rightItems)) {
+        rightItems.push(rightItems.shift());
+    }
+
+    leftItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-item match-left';
+        div.textContent = item.text;
+        div.dataset.id = item.id;
+        div.onclick = () => selectMatchItem(div, 'left');
+        leftColumn.appendChild(div);
+    });
+
+    rightItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-item match-right';
+        div.textContent = item.text;
+        div.dataset.id = item.id;
+        div.onclick = () => selectMatchItem(div, 'right');
+        rightColumn.appendChild(div);
+    });
+
+    const row = document.createElement('div');
+    row.className = 'match-row';
+    row.appendChild(leftColumn);
+    row.appendChild(rightColumn);
+    grid.appendChild(row);
+
+    document.getElementById('matchFeedback').textContent = '';
+    document.getElementById('matchFeedback').className = 'match-feedback';
+}
+
+function arraysHaveSameIdOrder(a, b) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+        if (a[i].id !== b[i].id) return false;
+    }
+    return true;
+}
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+
+function selectMatchItem(el, type) {
+    if (el.classList.contains('matched')) return;
+    playClickSound('click');
+
+    if (type === 'left') {
+        if (selectedLeft) selectedLeft.classList.remove('selected');
+        selectedLeft = el;
+        el.classList.add('selected');
+    } else {
+        if (selectedRight) selectedRight.classList.remove('selected');
+        selectedRight = el;
+        el.classList.add('selected');
+    }
+
+    if (selectedLeft && selectedRight) {
+        const leftId = selectedLeft.dataset.id;
+        const rightId = selectedRight.dataset.id;
+
+        if (leftId === rightId) {
+            playClickSound('match');
+            selectedLeft.classList.add('matched');
+            selectedRight.classList.add('matched');
+            selectedLeft.classList.remove('selected');
+            selectedRight.classList.remove('selected');
+            selectedLeft = null;
+            selectedRight = null;
+            matchedCount++;
+
+            const feedback = document.getElementById('matchFeedback');
+            feedback.textContent = '✅ درست!';
+            feedback.className = 'match-feedback success';
+
+            if (matchedCount === sections.kashf.matchPairs.length) {
+                feedback.textContent = '🎉 عالی! همه ارتباط ها را درست پیدا کردید!';
+            }
+
+            setTimeout(() => {
+                feedback.textContent = '';
+                feedback.className = 'match-feedback';
+            }, 1500);
+        } else {
+            playClickSound('error');
+            const feedback = document.getElementById('matchFeedback');
+            feedback.textContent = '❌ اشتباه! دوباره تلاش کنید.';
+            feedback.className = 'match-feedback error';
+
+            selectedLeft.classList.remove('selected');
+            selectedRight.classList.remove('selected');
+            selectedLeft = null;
+            selectedRight = null;
+
+            setTimeout(() => {
+                feedback.textContent = '';
+                feedback.className = 'match-feedback';
+            }, 1500);
+        }
+    }
+}
+
+// ============================================================
+//  مرور تمام سوالات
+// ============================================================
+function showReview() {
+    playClickSound('click');
+    document.getElementById('reviewContainer').classList.add('active');
+    document.getElementById('flashcardScene').classList.remove('active');
+    document.getElementById('matchContainer').classList.remove('active');
+
+    const list = document.getElementById('reviewList');
+    list.innerHTML = '';
+
+    let allCards = [];
+    sections.tadabbor.cards.forEach(c => allCards.push({ ...c, section: 'تدبر در آیات و حدیث' }));
+    sections.dorosti.cards.forEach(c => allCards.push({ ...c, section: 'درستی و نادرستی' }));
+    sections.gozine.cards.forEach(c => allCards.push({ ...c, section: 'گزینه صحیح' }));
+    sections.pasokh.cards.forEach(c => allCards.push({ ...c, section: 'پاسخ کوتاه' }));
+    sections.tashrihi.cards.forEach(c => allCards.push({ ...c, section: 'پاسخ تشریحی' }));
+    sections.kashf.matchPairs.forEach(p => {
+        allCards.push({ q: `کشف ارتباط: ${p.left}`, a: p.right, section: 'کشف ارتباط' });
+    });
+
+    allCards.forEach((card, idx) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        const qDiv = document.createElement('div');
+        qDiv.className = 'review-q';
+        qDiv.textContent = `${toPersianNum(idx + 1)}. [${card.section}] ${card.q}`;
+        const aDiv = document.createElement('div');
+        aDiv.className = 'review-a';
+        aDiv.textContent = `✅ پاسخ: ${card.a}`;
+        div.appendChild(qDiv);
+        div.appendChild(aDiv);
+        list.appendChild(div);
+    });
+}
+
+function backToMenu() {
+    playClickSound('click');
+    document.getElementById('menuContainer').style.display = 'flex';
+    document.getElementById('backToMenuBtn').style.display = 'none';
+    document.getElementById('flashcardScene').classList.remove('active');
+    document.getElementById('matchContainer').classList.remove('active');
+    document.getElementById('reviewContainer').classList.remove('active');
+    currentSection = null;
+    currentCardIndex = 0;
+    currentCards = [];
+    isFlipped = false;
+}
+
+function toPersianNum(num) {
+    const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return num.toString().replace(/\d/g, d => persianDigits[parseInt(d)]);
+}
+
+document.addEventListener('click', function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}, { once: true });
+
+document.addEventListener('keydown', function(e) {
+    if (document.getElementById('flashcardScene').classList.contains('active')) {
+        if (e.key === 'ArrowLeft') nextCard();
+        else if (e.key === 'ArrowRight') prevCard();
+        else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+    }
+});
+</script>
+</body>
+</html>

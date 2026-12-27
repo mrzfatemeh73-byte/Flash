@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلش کارت های آموزشی - دین و زندگی یازدهم انسانی - درس هشتم</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, 'Iranian Sans', 'B Nazanin', sans-serif; }
+    body {
+        background: linear-gradient(145deg, #f0f4fa 0%, #e6ecf5 100%);
+        min-height: 100vh;
+        display: flex; flex-direction: column; align-items: center;
+        padding: 20px;
+    }
+    .header-identity {
+        text-align: center; width: 100%; max-width: 800px; margin-bottom: 30px;
+        padding: 15px 20px;
+        background: rgba(255,255,255,0.7);
+        backdrop-filter: blur(8px);
+        border-radius: 40px 40px 20px 20px;
+        box-shadow: 0 8px 20px rgba(10,30,60,0.1);
+        border-bottom: 3px solid #c9a84c;
+    }
+    .header-identity .line1 { font-size: 1.5rem; font-weight: 800; color: #1a2a5e; letter-spacing: 1px; margin-bottom: 4px; }
+    .header-identity .line2 { font-size: 1.3rem; font-weight: 700; color: #2e7d5e; margin-bottom: 6px; }
+    .header-identity .line3 { font-size: 2rem; font-weight: 900; color: #0b0b1a; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.05); }
+    .creator-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #f5e6c4, #e8d5a8);
+        color: #3a2a0a; padding: 10px 28px; border-radius: 50px;
+        font-size: 1.1rem; font-weight: 600;
+        box-shadow: 0 6px 12px rgba(180,150,80,0.25), inset 0 2px 4px rgba(255,255,255,0.6);
+        border: 1px solid #d4b87a; line-height: 1.8; margin-bottom: 8px;
+    }
+    .creator-badge span { display: block; }
+    .source-text { font-size: 0.95rem; font-weight: 600; color: #6a3b8a; margin-top: 6px; }
+
+    .menu-section { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 30px; }
+    .menu-btn {
+        padding: 18px 24px; border: none; border-radius: 18px;
+        font-size: 1.25rem; font-weight: 700; color: #fff;
+        cursor: pointer;
+        box-shadow: 0 8px 0 rgba(0,0,0,0.15), 0 10px 20px rgba(0,0,0,0.1);
+        transition: all 0.15s ease;
+        display: flex; align-items: center; justify-content: center; gap: 12px;
+        letter-spacing: 0.5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        position: relative; overflow: hidden;
+    }
+    .menu-btn::after {
+        content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+        opacity:0; transition: opacity 0.3s;
+    }
+    .menu-btn:hover::after { opacity: 1; }
+    .menu-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,0.15), 0 5px 10px rgba(0,0,0,0.1); }
+    .btn-1 { background: linear-gradient(135deg, #1a2a5e, #2c3e7a); border-right: 6px solid #c9a84c; }
+    .btn-2 { background: linear-gradient(135deg, #2e7d5e, #3a9e78); border-right: 6px solid #e8d5a8; }
+    .btn-3 { background: linear-gradient(135deg, #6a3b8a, #8e5aae); border-right: 6px solid #f5e6c4; }
+    .btn-4 { background: linear-gradient(135deg, #b8860b, #d4a017); border-right: 6px solid #1a2a5e; }
+    .btn-5 { background: linear-gradient(135deg, #1a6b8a, #2a8fae); border-right: 6px solid #e8d5a8; }
+    .btn-6 { background: linear-gradient(135deg, #8a3b3b, #ae5a5a); border-right: 6px solid #c9a84c; }
+    .btn-7 { background: linear-gradient(135deg, #4a6a3a, #6a8e5a); border-right: 6px solid #f5e6c4; }
+    .btn-review { background: linear-gradient(135deg, #2c3e7a, #4a5e9a); border-right: 6px solid #c9a84c; font-size: 1.35rem; margin-top: 10px; }
+
+    .flashcard-view { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 700px; animation: fadeIn 0.4s ease; }
+    .flashcard-view.active { display: flex; }
+    @keyframes fadeIn { from { opacity:0; transform: scale(0.95); } to { opacity:1; transform: scale(1); } }
+
+    .top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 5px; }
+    .back-to-menu {
+        background: linear-gradient(135deg, #1a2a5e, #2c3e7a);
+        color: #fff; border: none; padding: 12px 28px; border-radius: 50px;
+        font-size: 1rem; font-weight: 700; cursor: pointer;
+        box-shadow: 0 5px 0 rgba(0,0,0,0.2); transition: all 0.15s ease;
+        display: flex; align-items: center; gap: 8px; border-right: 4px solid #c9a84c;
+    }
+    .back-to-menu:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+    .card-counter {
+        font-size: 1.1rem; font-weight: 700; color: #1a2a5e;
+        background: rgba(255,255,255,0.8); padding: 8px 20px; border-radius: 30px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.08); border: 1px solid #d4c8a0;
+    }
+
+    .card-scene { perspective: 1200px; width: 100%; margin-bottom: 20px; }
+    .card-inner {
+        position: relative; width: 100%;
+        transition: transform 0.7s cubic-bezier(0.4,0.0,0.2,1);
+        transform-style: preserve-3d; cursor: pointer; border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(10,20,50,0.15), 0 5px 15px rgba(0,0,0,0.08);
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face {
+        backface-visibility: hidden; border-radius: 24px; padding: 30px 25px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; font-size: 1.3rem; font-weight: 600; line-height: 1.9;
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3);
+        height: auto; min-height: 300px;
+    }
+    .card-front { background: linear-gradient(145deg, #ffffff, #f0f4fa); border: 3px solid #2c3e7a; color: #1a2a5e; }
+    .card-back {
+        background: linear-gradient(145deg, #1a2a5e, #2c3e7a); border: 3px solid #c9a84c;
+        color: #fff; transform: rotateY(180deg); position: absolute; top: 0; left: 0;
+        width: 100%; height: 100%; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; min-height: 300px;
+    }
+    .card-front .question-text { font-size: 1.35rem; margin-bottom: 10px; color: #0b0b1a; white-space: pre-line; overflow-wrap: break-word; word-wrap: break-word; width: 100%; }
+    .tap-hint {
+        margin-top: 15px; background: linear-gradient(135deg, #c9a84c, #e8d5a8);
+        color: #1a2a5e; padding: 12px 30px; border-radius: 50px;
+        font-size: 1.05rem; font-weight: 700;
+        box-shadow: 0 5px 0 #a08030, 0 6px 12px rgba(0,0,0,0.15);
+        transition: all 0.15s ease; border: 1px solid #d4b87a; cursor: pointer;
+        display: inline-block; position: relative; z-index: 2;
+    }
+    .tap-hint:active { transform: translateY(3px); box-shadow: 0 2px 0 #a08030, 0 3px 6px rgba(0,0,0,0.15); }
+    .card-back .answer-text { font-size: 1.25rem; color: #f5e6c4; white-space: pre-line; overflow-wrap: break-word; word-wrap: break-word; width: 100%; }
+    .card-back .answer-label { font-size: 1rem; color: #c9a84c; margin-bottom: 10px; font-weight: 700; }
+
+    .card-nav { display: flex; gap: 20px; justify-content: center; width: 100%; margin-bottom: 20px; }
+    .nav-btn {
+        background: linear-gradient(135deg, #2e7d5e, #3a9e78);
+        color: #fff; border: none; padding: 14px 40px; border-radius: 50px;
+        font-size: 1.15rem; font-weight: 700; cursor: pointer;
+        box-shadow: 0 6px 0 rgba(0,0,0,0.2); transition: all 0.15s ease;
+        display: flex; align-items: center; gap: 10px; border-right: 4px solid #e8d5a8;
+    }
+    .nav-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: 0 6px 0 rgba(0,0,0,0.2); }
+    .nav-btn.prev-btn { background: linear-gradient(135deg, #6a3b8a, #8e5aae); border-right: 4px solid #f5e6c4; }
+
+    .match-container { width: 100%; display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+    .match-area { display: flex; gap: 16px; width: 100%; flex-wrap: wrap; }
+    .match-col {
+        flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 12px;
+        background: rgba(255,255,255,0.6); padding: 16px; border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid #d4c8a0;
+    }
+    .match-col h4 { text-align: center; color: #1a2a5e; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; padding-bottom: 6px; border-bottom: 2px solid #c9a84c; }
+    .match-item {
+        padding: 14px 16px; border-radius: 14px; font-size: 1rem; font-weight: 600;
+        cursor: pointer; transition: all 0.2s ease; text-align: center; line-height: 1.6;
+        border: 2px solid transparent; overflow-wrap: break-word; word-wrap: break-word;
+    }
+    .match-left-item { background: linear-gradient(135deg, #e8eef8, #dce6f5); color: #1a2a5e; border-color: #b0c4de; box-shadow: 0 3px 8px rgba(0,0,0,0.06); }
+    .match-left-item:hover { border-color: #2c3e7a; transform: scale(1.02); }
+    .match-left-item.selected { background: linear-gradient(135deg, #2c3e7a, #3a4e8a); color: #fff; border-color: #c9a84c; box-shadow: 0 0 0 4px rgba(201,168,76,0.4); }
+    .match-left-item.matched { background: linear-gradient(135deg, #2e7d5e, #3a9e78); color: #fff; border-color: #e8d5a8; opacity: 0.9; cursor: default; }
+    .match-right-item { background: linear-gradient(135deg, #f5e6c4, #e8d5a8); color: #3a2a0a; border-color: #d4b87a; box-shadow: 0 3px 8px rgba(180,150,80,0.15); }
+    .match-right-item:hover { border-color: #b8860b; transform: scale(1.02); }
+    .match-right-item.selected { background: linear-gradient(135deg, #b8860b, #d4a017); color: #fff; border-color: #1a2a5e; box-shadow: 0 0 0 4px rgba(26,42,94,0.3); }
+    .match-right-item.matched { background: linear-gradient(135deg, #2e7d5e, #3a9e78); color: #fff; border-color: #e8d5a8; opacity: 0.9; cursor: default; }
+    .match-result { text-align: center; margin-top: 15px; font-size: 1.1rem; font-weight: 700; padding: 12px; border-radius: 12px; min-height: 50px; }
+    .match-result.correct { background: #d4edda; color: #155724; border: 2px solid #2e7d5e; }
+    .match-result.incorrect { background: #f8d7da; color: #721c24; border: 2px solid #8a3b3b; }
+    .match-hint { text-align: center; color: #6a3b8a; font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .matched-pair-info { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; min-height: 30px; }
+    .pair-badge { background: linear-gradient(135deg, #2e7d5e, #3a9e78); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+
+    .review-view { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 800px; animation: fadeIn 0.4s ease; }
+    .review-view.active { display: flex; }
+    .review-list { width: 100%; display: flex; flex-direction: column; gap: 12px; max-height: 70vh; overflow-y: auto; padding: 10px; margin-bottom: 20px; }
+    .review-item { background: rgba(255,255,255,0.85); border-radius: 16px; padding: 16px 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-right: 5px solid #2c3e7a; transition: all 0.2s; }
+    .review-item:nth-child(odd) { border-right-color: #2e7d5e; }
+    .review-item:nth-child(3n) { border-right-color: #6a3b8a; }
+    .review-item:nth-child(4n) { border-right-color: #b8860b; }
+    .review-q { font-size: 1.05rem; font-weight: 700; color: #1a2a5e; margin-bottom: 6px; white-space: pre-line; }
+    .review-a { font-size: 1rem; color: #2e7d5e; font-weight: 600; padding-right: 12px; border-right: 3px solid #c9a84c; white-space: pre-line; }
+    .review-list::-webkit-scrollbar { width: 8px; }
+    .review-list::-webkit-scrollbar-track { background: #e6ecf5; border-radius: 10px; }
+    .review-list::-webkit-scrollbar-thumb { background: #2c3e7a; border-radius: 10px; }
+
+    @media (max-width: 600px) {
+        .header-identity .line1 { font-size: 1.2rem; }
+        .header-identity .line2 { font-size: 1.05rem; }
+        .header-identity .line3 { font-size: 1.5rem; }
+        .creator-badge { font-size: 0.95rem; padding: 8px 18px; }
+        .source-text { font-size: 0.8rem; }
+        .menu-btn { font-size: 1.05rem; padding: 14px 18px; }
+        .card-face { font-size: 1.1rem; padding: 20px 16px; min-height: 280px; }
+        .card-front .question-text { font-size: 1.15rem; }
+        .card-back .answer-text { font-size: 1.05rem; }
+        .nav-btn { padding: 12px 24px; font-size: 1rem; }
+        .back-to-menu { padding: 10px 18px; font-size: 0.9rem; }
+        .match-area { flex-direction: column; }
+        .match-col { min-width: 100%; }
+        .match-item { font-size: 0.9rem; padding: 10px 12px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="header-identity">
+        <div class="line1">فلش کارت های آموزشی</div>
+        <div class="line2">دین و زندگی یازدهم انسانی درس هشتم</div>
+        <div class="line3">جان و جانشین پیامبر(ص)</div>
+        <div class="creator-badge">
+            <span>پدیدآورنده : فاطمه میرزائی مقدم</span>
+            <span>استان لرستان - منطقه زاغه</span>
+        </div>
+        <div class="source-text">منبع: سوالات مفهومی دبیرخانه راهبری کشوری دین و زندگی - مستقر در استان کرمانشاه</div>
+    </div>
+
+    <div class="menu-section" id="menuSection">
+        <button class="menu-btn btn-1" onclick="startSection('tadabbor')">📖 الف) تدبر در آیات و حدیث</button>
+        <button class="menu-btn btn-2" onclick="startSection('dorosti')">✅ ب) درستی و نادرستی</button>
+        <button class="menu-btn btn-3" onclick="startSection('gozine')">🔘 ج) گزینه صحیح</button>
+        <button class="menu-btn btn-4" onclick="startSection('kashf')">🔗 د) کشف رابطه (جور کردنی)</button>
+        <button class="menu-btn btn-5" onclick="startSection('tarif')">📚 هـ) تعریف اصطلاحات</button>
+        <button class="menu-btn btn-6" onclick="startSection('kootah')">✏️ و) پاسخ کوتاه</button>
+        <button class="menu-btn btn-7" onclick="startSection('tashrihi')">📝 ز) پاسخ تشریحی</button>
+        <button class="menu-btn btn-review" onclick="startReview()">🔍 مرور تمام سوالات</button>
+    </div>
+
+    <div class="flashcard-view" id="flashcardView">
+        <div class="top-bar">
+            <button class="back-to-menu" onclick="goToMenu()">🔙 بازگشت به منو</button>
+            <div class="card-counter" id="cardCounter">1 / 1</div>
+        </div>
+        <div class="card-scene">
+            <div class="card-inner" id="cardInner" onclick="flipCard()">
+                <div class="card-face card-front">
+                    <div class="question-text" id="questionText">سوال</div>
+                    <div class="tap-hint" onclick="event.stopPropagation(); flipCard()">👆 برای دیدن پاسخ ضربه بزنید</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="answer-label">پاسخ</div>
+                    <div class="answer-text" id="answerText">پاسخ</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-nav">
+            <button class="nav-btn prev-btn" id="prevBtn" onclick="prevCard()">◀ قبلی</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextCard()">بعدی ▶</button>
+        </div>
+    </div>
+
+    <div class="flashcard-view" id="matchView">
+        <div class="top-bar">
+            <button class="back-to-menu" onclick="goToMenu()">🔙 بازگشت به منو</button>
+            <div class="card-counter">کشف رابطه</div>
+        </div>
+        <div class="match-hint">یک مورد از ستون راست و یک مورد از ستون چپ انتخاب کنید تا به هم وصل شوند. بازخورد فوری است.</div>
+        <div class="match-container" id="matchContainer"></div>
+        <div class="matched-pair-info" id="matchedPairInfo"></div>
+        <div class="match-result" id="matchResult"></div>
+    </div>
+
+    <div class="review-view" id="reviewView">
+        <div class="top-bar" style="width:100%;max-width:800px;">
+            <button class="back-to-menu" onclick="goToMenu()">🔙 بازگشت به منو</button>
+            <div class="card-counter">مرور تمام سوالات</div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+    </div>
+
+    <script>
+        const sections = {
+            tadabbor: {
+                title: 'الف) تدبر در آیات و حدیث',
+                cards: [
+                    {
+                        q: 'طبق آیه «إِنَّ الَّذِینَ آمَنُوا وَ عَمِلُوا الصَّالِحَاتِ أُولَئِکَ هُمْ خَیْرُ الْبَرِیَّةِ» ویژگی بهترین مخلوقات خدا چیست و مصداق آیه چه کسی است؟',
+                        a: 'ویژگی بهترین مخلوقات: کسانی که ایمان آوردند و کارهای شایسته انجام دادند.\nمصداق آیه: حضرت علی(ع)، شیعیان و پیروان آن حضرت.'
+                    },
+                    {
+                        q: 'با تفکر در حدیث «أَنَا مَدِینَةُ الْعِلْمِ وَ عَلِیٌّ بَابُهَا فَمَنْ أَرَادَ الْعِلْمَ فَلْیَأْتِهَا مِنْ بَابِهَا» دو پیام برای آن بنویسید.',
+                        a: 'الف: اثبات مرجعیت دینی امام علی(ع) بعد از پیامبر(ص) و اینکه بعد از رسول خدا داناترین انسان است.\nب: امام علی(ع) در علم خود معصوم است.\nج: بر مردم واجب است که از دانش امام علی(ع) بهره بگیرند.'
+                    },
+                    {
+                        q: 'حدیث «سوگند به خدا اگر همه دنیا را با تمام وسعتش به من بدهند تا به اندازه گرفتن پوست جو از دهان موری خدا را نافرمانی کنم، نخواهم کرد» بیانگر کدام یک از فضیلت‌های امام علی(ع) است؟',
+                        a: 'عدالت بی‌مانند'
+                    }
+                ]
+            },
+            dorosti: {
+                title: 'ب) درستی و نادرستی',
+                cards: [
+                    { q: 'شیعیان و اهل سنت امام علی(ع) را امام اول و اولین جانشین بعد پیامبر می‌شمارند. (صحیح / غلط)', a: 'غلط' },
+                    { q: 'امام علی(ع) فقط در جهان‌شناسی و انسان‌شناسی علم و معرفت داشت. (صحیح / غلط)', a: 'غلط' },
+                    { q: 'شخصیت والا و بی‌مانند امام علی(ع) نتیجه تربیت مستقیم پیامبر اکرم(ص) بود. (صحیح / غلط)', a: 'صحیح' },
+                    { q: 'امام علی(ع) بنا بر مصلحت‌هایی معاویه را برکنار نکرد. (صحیح / غلط)', a: 'غلط' }
+                ]
+            },
+            gozine: {
+                title: 'ج) گزینه صحیح',
+                cards: [
+                    {
+                        q: 'منظور قرآن از «خَیْرُ الْبَرِیَّةِ» با توجه به فرمایش پیامبر(ص) به «جابر» چه کسانی هستند؟\nالف) کسانی که ایمان آوردند و عمل صالح انجام دادند\nب) حضرت علی(ع) و شیعیان او\nج) همه انسان‌ها',
+                        a: 'ب) حضرت علی(ع) و شیعیان او'
+                    },
+                    {
+                        q: 'کدام دانشمند اهل سنت شرح مفصلی بر نهج البلاغه نوشته است؟\nالف) ابن جوزی\nب) ابن ابی الحدید\nج) سعودی',
+                        a: 'ب) ابن ابی الحدید'
+                    }
+                ]
+            },
+            kashf: {
+                title: 'د) کشف رابطه (جور کردنی)',
+                type: 'match',
+                pairs: [
+                    { left: '«به حق سخن علی را از سخن خالق فروتر و از سخن مخلوق برتر خوانده‌اند.»', right: 'ابن ابی الحدید' },
+                    { left: 'مبارزه با تبعیض و برقراری عدالت', right: 'عدالت بی‌مانند' },
+                    { left: 'محاصره اقتصادی مسلمانان در زمان پیامبر(ص)', right: 'شعب ابی طالب' },
+                    { left: 'کتاب امام علی(ع)', right: 'نهج البلاغه' }
+                ]
+            },
+            tarif: {
+                title: 'هـ) تعریف اصطلاحات',
+                cards: [
+                    { q: 'شیعه را تعریف کنید.', a: 'مسلمانی که به فرمان خدا و پیامبر، امام علی(ع) را جانشین پیامبر می‌داند و از او پیروی می‌کند.' }
+                ]
+            },
+            kootah: {
+                title: 'و) پاسخ کوتاه',
+                cards: [
+                    { q: 'دلیل آوای اندوهناک شیطان هنگام فرود آمدن وحی بر پیامبر چه بود؟', a: 'ناامید شدن شیطان از پرستش خود' },
+                    { q: 'شخصیت والا و بی‌مانند حضرت علی(ع) نتیجه چه چیزی بود؟', a: 'نتیجه تربیت مستقیم پیامبر(ص)' },
+                    { q: 'دو فضیلت بزرگ امام علی(ع) را بنویسید.', a: '۱) علم بی‌کران ۲) عدالت بی‌مانند' },
+                    { q: 'کتاب نهج البلاغه از کیست و شامل چه مواردی است؟', a: 'امام علی(ع) و بخشی از سخنرانی‌ها، نامه‌ها و بند و اندرزهای ایشان است.' },
+                    { q: 'امام علی(ع) چه چیزی را سرلوحه حکومت خود قرار داد؟', a: 'مبارزه با تبعیض و نابرابری و برقراری عدالت' },
+                    { q: 'حضرت علی(ع) در آغاز حکومت خود کدام فرماندار را برکنار کرد و علت برکناری او چه بود؟', a: 'معاویه، زیرا او به شیوه پادشاهان و امپراطوران ستمگر حکومت می‌کرد.' }
+                ]
+            },
+            tashrihi: {
+                title: 'ز) پاسخ تشریحی',
+                cards: [
+                    {
+                        q: 'چرا با وجود تمام تلاش‌هایی که پیامبر(ص) در معرفی امام علی(ع) داشتند بسیاری از مردم به خصوص رؤسای قبایل کمتر به این حقیقت توجه کردند؟',
+                        a: 'یکی از علت‌ها بی‌توجهی و افکار و اندیشه‌های باقی مانده از دوران جاهلیت قبل از اسلام بود که به آسانی از ذهن مردم خارج نمی‌شد.'
+                    },
+                    {
+                        q: 'چرا پیامبر(ص) پیوسته فضایل امام علی(ع) را به مردم یادآوری می‌کرد؟',
+                        a: 'تا بزرگان قبایل و افراد هر قبیله به جای ارزش‌های جاهلی به رفتار و کردار امیر مؤمنان بیشتر توجه کنند و به مقابله با ایشان برنخیزند.'
+                    },
+                    {
+                        q: 'چهار مورد از فداکاری‌های حضرت علی(ع) در راه اسلام را بیان کنید.',
+                        a: '۱) خوابیدن در جای پیامبر هنگام توطئه دشمنان برای کشتن آن حضرت\n۲) قهرمانی در جنگ بدر\n۳) فداکاری و استقامت در جنگ احد\n۴) فتح قلعه‌های خیبر و شکستن بت‌های خانه کعبه در هنگام فتح شهر مکه'
+                    },
+                    {
+                        q: 'از نظر امام علی(ع) چه کسانی ننگ دنیا و عذاب آخرت را خریده‌اند؟',
+                        a: 'گروهی که بیش از حق خود از بیت‌المال و اموال عمومی برداشته‌اند و جیب خود را انباشته‌اند و ملک و باغ خریده‌اند.'
+                    },
+                    {
+                        q: 'شناخت شخصیت بزرگ و سبک زندگی و رهبری امام علی(ع) چه کمکی به ما می‌کند؟',
+                        a: 'کمک می‌کند تا معیارهای رهبری در جامعه اسلامی را بهتر بشناسیم و در انتخاب مسئولان جامعه خود بهتر عمل کنیم.'
+                    },
+                    {
+                        q: 'به فرموده امام علی(ع) در جریانات سیاسی و نزاع بین شخصیت‌های سیاسی و اجتماعی چگونه باید حق را از باطل تشخیص داد؟',
+                        a: 'شخصیت‌ها با مقیاس حق سنجیده می‌شوند، ابتدا حق را بشناس تا بتوانی اهل آن را بشناسی و نیز ابتدا باطل را بشناس تا بتوانی اهل آن را شناسایی کنی.'
+                    }
+                ]
+            }
+        };
+
+        let currentSection = null;
+        let currentCards = [];
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        let matchLeftItems = [];
+        let matchRightItems = [];
+        let selectedLeft = null;
+        let selectedRight = null;
+        let matchedRightIndices = new Set();
+        let matchedLeftIndices = new Set();
+
+        const clickSound = new Audio('data:audio/wav;base64,UklGRl');
+
+        function playClick() {
+            try {
+                clickSound.currentTime = 0;
+                clickSound.volume = 0.1;
+                clickSound.play().catch(() => {});
+            } catch (e) {}
+        }
+
+        function startSection(key) {
+            playClick();
+            const sec = sections[key];
+            if (!sec) return;
+
+            if (sec.type === 'match') {
+                startMatchSection(sec);
+                return;
+            }
+
+            currentSection = key;
+            currentCards = sec.cards;
+            currentIndex = 0;
+            isFlipped = false;
+
+            document.getElementById('menuSection').style.display = 'none';
+            document.getElementById('flashcardView').classList.add('active');
+            document.getElementById('matchView').classList.remove('active');
+            document.getElementById('reviewView').classList.remove('active');
+
+            renderCard();
+        }
+
+        function renderCard() {
+            if (!currentCards || currentCards.length === 0) return;
+            const card = currentCards[currentIndex];
+            document.getElementById('questionText').innerText = card.q;
+            document.getElementById('answerText').innerText = card.a;
+            document.getElementById('cardCounter').innerText = `${currentIndex + 1} / ${currentCards.length}`;
+            document.getElementById('cardInner').classList.remove('flipped');
+            isFlipped = false;
+            document.getElementById('prevBtn').disabled = (currentIndex === 0);
+            document.getElementById('nextBtn').disabled = (currentIndex === currentCards.length - 1);
+        }
+
+        function flipCard() {
+            playClick();
+            document.getElementById('cardInner').classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        function prevCard() {
+            playClick();
+            if (currentIndex > 0) { currentIndex--; renderCard(); }
+        }
+
+        function nextCard() {
+            playClick();
+            if (currentIndex < currentCards.length - 1) { currentIndex++; renderCard(); }
+        }
+
+        function goToMenu() {
+            playClick();
+            document.getElementById('menuSection').style.display = 'flex';
+            document.getElementById('flashcardView').classList.remove('active');
+            document.getElementById('matchView').classList.remove('active');
+            document.getElementById('reviewView').classList.remove('active');
+            currentSection = null; currentCards = []; currentIndex = 0;
+        }
+
+        function startMatchSection(sec) {
+            document.getElementById('menuSection').style.display = 'none';
+            document.getElementById('flashcardView').classList.remove('active');
+            document.getElementById('matchView').classList.add('active');
+            document.getElementById('reviewView').classList.remove('active');
+
+            const container = document.getElementById('matchContainer');
+            container.innerHTML = '';
+
+            matchLeftItems = sec.pairs.map(p => p.left);
+            matchRightItems = sec.pairs.map(p => p.right).sort(() => Math.random() - 0.5);
+
+            selectedLeft = null;
+            selectedRight = null;
+            matchedRightIndices = new Set();
+            matchedLeftIndices = new Set();
+
+            const area = document.createElement('div');
+            area.className = 'match-area';
+
+            const rightCol = document.createElement('div');
+            rightCol.className = 'match-col';
+            rightCol.innerHTML = '<h4>📌 موارد (سوالات)</h4>';
+
+            matchLeftItems.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'match-left-item match-item';
+                div.innerText = item;
+                div.dataset.index = i;
+                div.onclick = () => selectLeft(i);
+                rightCol.appendChild(div);
+            });
+
+            const leftCol = document.createElement('div');
+            leftCol.className = 'match-col';
+            leftCol.innerHTML = '<h4>🎯 پاسخ‌ها</h4>';
+
+            matchRightItems.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'match-right-item match-item';
+                div.innerText = item;
+                div.dataset.index = i;
+                div.onclick = () => selectRight(i);
+                leftCol.appendChild(div);
+            });
+
+            area.appendChild(rightCol);
+            area.appendChild(leftCol);
+            container.appendChild(area);
+
+            document.getElementById('matchedPairInfo').innerHTML = '';
+            document.getElementById('matchResult').innerText = '';
+            document.getElementById('matchResult').className = 'match-result';
+        }
+
+        function selectLeft(index) {
+            if (matchedLeftIndices.has(index)) return;
+            playClick();
+            selectedLeft = index;
+
+            document.querySelectorAll('.match-left-item').forEach(el => el.classList.remove('selected'));
+            const el = document.querySelector(`.match-left-item[data-index="${index}"]`);
+            if (el) el.classList.add('selected');
+
+            tryConnect();
+        }
+
+        function selectRight(index) {
+            if (matchedRightIndices.has(index)) return;
+            playClick();
+            selectedRight = index;
+
+            document.querySelectorAll('.match-right-item').forEach(el => el.classList.remove('selected'));
+            const el = document.querySelector(`.match-right-item[data-index="${index}"]`);
+            if (el) el.classList.add('selected');
+
+            tryConnect();
+        }
+
+        function tryConnect() {
+            if (selectedLeft === null || selectedRight === null) return;
+
+            const leftVal = matchLeftItems[selectedLeft];
+            const rightVal = matchRightItems[selectedRight];
+            const correctRight = sections.kashf.pairs[selectedLeft].right;
+
+            const leftEl = document.querySelector(`.match-left-item[data-index="${selectedLeft}"]`);
+            const rightEl = document.querySelector(`.match-right-item[data-index="${selectedRight}"]`);
+            const res = document.getElementById('matchResult');
+
+            if (rightVal === correctRight) {
+                leftEl.classList.remove('selected');
+                rightEl.classList.remove('selected');
+                leftEl.classList.add('matched');
+                rightEl.classList.add('matched');
+                matchedLeftIndices.add(selectedLeft);
+                matchedRightIndices.add(selectedRight);
+
+                const info = document.getElementById('matchedPairInfo');
+                const badge = document.createElement('span');
+                badge.className = 'pair-badge';
+                badge.innerText = `✅ ${leftVal.substring(0, 25)}... ↔ ${rightVal}`;
+                info.appendChild(badge);
+
+                res.className = 'match-result correct';
+                res.innerText = '✅ درست است!';
+
+                if (matchedLeftIndices.size === matchLeftItems.length) {
+                    res.innerText = '🎉 عالی! همه موارد را درست جور کردید!';
+                }
+            } else {
+                leftEl.classList.remove('selected');
+                rightEl.classList.remove('selected');
+                leftEl.classList.add('wrong-flash');
+                setTimeout(() => leftEl.classList.remove('wrong-flash'), 400);
+
+                res.className = 'match-result incorrect';
+                res.innerText = '❌ این دو مورد با هم ارتباط ندارند. دوباره تلاش کنید.';
+            }
+
+            selectedLeft = null;
+            selectedRight = null;
+        }
+
+        function startReview() {
+            playClick();
+            document.getElementById('menuSection').style.display = 'none';
+            document.getElementById('flashcardView').classList.remove('active');
+            document.getElementById('matchView').classList.remove('active');
+            document.getElementById('reviewView').classList.add('active');
+
+            const list = document.getElementById('reviewList');
+            list.innerHTML = '';
+            const order = ['tadabbor', 'dorosti', 'gozine', 'kashf', 'tarif', 'kootah', 'tashrihi'];
+            let counter = 0;
+
+            order.forEach(key => {
+                const sec = sections[key];
+                if (sec.type === 'match') {
+                    sec.pairs.forEach(pair => {
+                        counter++;
+                        const div = document.createElement('div');
+                        div.className = 'review-item';
+                        div.innerHTML = `<div class="review-q">${counter}. ${pair.left}</div><div class="review-a">✅ ${pair.right}</div>`;
+                        list.appendChild(div);
+                    });
+                } else {
+                    sec.cards.forEach(card => {
+                        counter++;
+                        const div = document.createElement('div');
+                        div.className = 'review-item';
+                        div.innerHTML = `<div class="review-q">${counter}. ${card.q}</div><div class="review-a">✅ ${card.a}</div>`;
+                        list.appendChild(div);
+                    });
+                }
+            });
+        }
+
+        window.onload = function() {
+            document.getElementById('menuSection').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>
